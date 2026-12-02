@@ -554,10 +554,14 @@ int libolecf_property_set_read(
 	return( 1 );
 
 on_error:
+	/* The property section is owned by this function, it needs to be freed
+	 * The public libolecf_property_section_free only drops the reference,
+	 * the object is freed by the property set that owns it
+	 */
 	if( property_section != NULL )
 	{
-		libolecf_property_section_free(
-		 &property_section,
+		libolecf_internal_property_section_free(
+		 (libolecf_internal_property_section_t **) &property_section,
 		 NULL );
 	}
 	return( -1 );

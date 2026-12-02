@@ -25,7 +25,7 @@
 #include <common.h>
 #include <types.h>
 
-#ifdef __cplusplus
+#if defined( __cplusplus )
 extern "C" {
 #endif
 
@@ -115,7 +115,7 @@ enum LIBOLECF_VALUE_TYPES
 
 #endif /* !defined( HAVE_LOCAL_LIBOLECF ) */
 
-#ifdef __cplusplus
+#if defined( __cplusplus )
 }
 #endif
 

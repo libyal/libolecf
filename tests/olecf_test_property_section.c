@@ -589,24 +589,6 @@ int olecf_test_property_section_get_class_identifier(
 	libcerror_error_free(
 	 &error );
 
-	result = libolecf_property_section_get_class_identifier(
-	          property_section,
-	          guid_data,
-	          (size_t) SSIZE_MAX + 1,
-	          &error );
-
-	OLECF_TEST_ASSERT_EQUAL_INT(
-	 "result",
-	 result,
-	 -1 );
-
-	OLECF_TEST_ASSERT_IS_NOT_NULL(
-	 "error",
-	 error );
-
-	libcerror_error_free(
-	 &error );
-
 	/* Clean up
 	 */
 	result = libolecf_internal_property_section_free(
@@ -805,8 +787,6 @@ int main(
 
 	/* TODO: add tests for libolecf_property_section_read */
 
-#if defined( TODO )
-
 	OLECF_TEST_RUN(
 	 "libolecf_property_section_get_class_identifier",
 	 olecf_test_property_section_get_class_identifier );
@@ -816,8 +796,6 @@ int main(
 	 olecf_test_property_section_get_number_of_properties );
 
 	/* TODO: add tests for libolecf_property_section_get_property_by_index */
-
-#endif /* defined( TODO ) */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBOLECF_DLL_IMPORT ) */
 

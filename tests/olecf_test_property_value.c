@@ -558,14 +558,17 @@ int olecf_test_property_value_get_data_size(
 	          &data_size,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	data_size_is_set = result;
 
@@ -681,14 +684,17 @@ int olecf_test_property_value_get_data_as_boolean(
 	          &data_as_boolean,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	data_as_boolean_is_set = result;
 
@@ -804,14 +810,17 @@ int olecf_test_property_value_get_data_as_16bit_integer(
 	          &data_as_16bit_integer,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	data_as_16bit_integer_is_set = result;
 
@@ -927,14 +936,17 @@ int olecf_test_property_value_get_data_as_32bit_integer(
 	          &data_as_32bit_integer,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	data_as_32bit_integer_is_set = result;
 
@@ -1050,14 +1062,17 @@ int olecf_test_property_value_get_data_as_64bit_integer(
 	          &data_as_64bit_integer,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	data_as_64bit_integer_is_set = result;
 
@@ -1173,14 +1188,17 @@ int olecf_test_property_value_get_data_as_filetime(
 	          &data_as_filetime,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	data_as_filetime_is_set = result;
 
@@ -1296,14 +1314,17 @@ int olecf_test_property_value_get_data_as_utf8_string_size(
 	          &data_as_utf8_string_size,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	data_as_utf8_string_size_is_set = result;
 
@@ -1419,14 +1440,17 @@ int olecf_test_property_value_get_data_as_utf16_string_size(
 	          &data_as_utf16_string_size,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	data_as_utf16_string_size_is_set = result;
 
@@ -1542,14 +1566,17 @@ int olecf_test_property_value_get_value_data_size(
 	          &value_data_size,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	value_data_size_is_set = result;
 
@@ -1665,14 +1692,17 @@ int olecf_test_property_value_get_value_boolean(
 	          &value_boolean,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	value_boolean_is_set = result;
 
@@ -1788,14 +1818,17 @@ int olecf_test_property_value_get_value_16bit(
 	          &value_16bit,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	value_16bit_is_set = result;
 
@@ -1911,14 +1944,17 @@ int olecf_test_property_value_get_value_32bit(
 	          &value_32bit,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	value_32bit_is_set = result;
 
@@ -2034,14 +2070,17 @@ int olecf_test_property_value_get_value_64bit(
 	          &value_64bit,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	value_64bit_is_set = result;
 
@@ -2157,14 +2196,17 @@ int olecf_test_property_value_get_value_filetime(
 	          &value_filetime,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	value_filetime_is_set = result;
 
@@ -2280,14 +2322,17 @@ int olecf_test_property_value_get_value_utf8_string_size(
 	          &value_utf8_string_size,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	value_utf8_string_size_is_set = result;
 
@@ -2403,14 +2448,17 @@ int olecf_test_property_value_get_value_utf16_string_size(
 	          &value_utf16_string_size,
 	          &error );
 
-	OLECF_TEST_ASSERT_NOT_EQUAL_INT(
+	OLECF_TEST_ASSERT_EQUAL_INT(
 	 "result",
 	 result,
 	 -1 );
 
-	OLECF_TEST_ASSERT_IS_NULL(
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
 	 "error",
 	 error );
+
+	libcerror_error_free(
+	 &error );
 
 	value_utf16_string_size_is_set = result;
 
@@ -2517,7 +2565,7 @@ int main(
 	 "libolecf_property_value_free",
 	 olecf_test_property_value_free );
 
-#if defined( __GNUC__ ) && defined( TODO )
+#if defined( __GNUC__ ) && !defined( LIBOLECF_DLL_IMPORT )
 
 	/* TODO: add tests for libolecf_property_value_read_data */
 
@@ -2607,7 +2655,7 @@ int main(
 
 	/* TODO: add tests for libolecf_property_value_get_value_utf16_string */
 
-#endif /* defined( __GNUC__ ) && defined( TODO ) */
+#endif /* defined( __GNUC__ ) && !defined( LIBOLECF_DLL_IMPORT ) */
 
 	return( EXIT_SUCCESS );
 

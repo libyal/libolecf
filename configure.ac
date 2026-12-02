@@ -2,7 +2,7 @@ AC_PREREQ([2.71])
 
 AC_INIT(
   [libolecf],
-  [20261120],
+  [20261130],
   [https://github.com/libyal/libolecf/issues])
 
 AC_CONFIG_SRCDIR(

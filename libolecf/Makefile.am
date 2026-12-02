@@ -81,7 +81,7 @@ libolecf_la_LIBADD = \
 	@LIBFWPS_LIBADD@ \
 	@PTHREAD_LIBADD@
 
-libolecf_la_LDFLAGS = -no-undefined -version-info 1:0:0
+libolecf_la_LDFLAGS = -no-undefined -version-info 1:0:0 -export-symbols-regex '^libolecf_'
 
 EXTRA_DIST = \
 	libolecf_definitions.h.in \

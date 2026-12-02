@@ -1577,11 +1577,11 @@ ssize_t libolecf_io_handle_read_stream(
 	 *
 	 * Note that the value is rounded up to a whole sector (or short sector).
 	 */
-	maximum_sector_identifier     = ( ( off64_t ) file_size + ( off64_t ) sector_size - 1 ) / ( off64_t ) sector_size;
-	maximum_sat_sector_identifier = ( ( off64_t ) file_size + ( off64_t ) io_handle->sector_size - 1 ) / ( off64_t ) io_handle->sector_size;
+	maximum_sector_identifier     = ( (off64_t) file_size + (off64_t) sector_size - 1 ) / (off64_t) sector_size;
+	maximum_sat_sector_identifier = ( (off64_t) file_size + (off64_t) io_handle->sector_size - 1 ) / (off64_t) io_handle->sector_size;
 
-	if( ( ( off64_t ) ( safe_offset / sector_size ) > (off64_t) INT_MAX )
-	 || ( ( off64_t ) ( safe_offset / sector_size ) >= maximum_sector_identifier ) )
+	if( ( (off64_t) ( safe_offset / sector_size ) > (off64_t) INT_MAX )
+	 || ( (off64_t) ( safe_offset / sector_size ) >= maximum_sector_identifier ) )
 	{
 		libcerror_error_set(
 		 error,
@@ -1623,7 +1623,7 @@ ssize_t libolecf_io_handle_read_stream(
 
 			return( -1 );
 		}
-		if( ( off64_t ) sector_identifier >= maximum_sector_identifier )
+		if( (off64_t) sector_identifier >= maximum_sector_identifier )
 		{
 			libcerror_error_set(
 			 error,
@@ -1690,7 +1690,7 @@ ssize_t libolecf_io_handle_read_stream(
 
 			return( -1 );
 		}
-		if( ( off64_t ) sector_identifier >= maximum_sector_identifier )
+		if( (off64_t) sector_identifier >= maximum_sector_identifier )
 		{
 			libcerror_error_set(
 			 error,
@@ -1714,7 +1714,7 @@ ssize_t libolecf_io_handle_read_stream(
 			 * walking the sector chain of the root directory entry.
 			 * The number of sectors in the file bounds the walk.
 			 */
-			if( ( read_offset / ( off64_t ) io_handle->sector_size ) > maximum_sat_sector_identifier )
+			if( ( read_offset / (off64_t) io_handle->sector_size ) > maximum_sat_sector_identifier )
 			{
 				libcerror_error_set(
 				 error,
@@ -1729,7 +1729,7 @@ ssize_t libolecf_io_handle_read_stream(
 
 			while( read_offset >= (off64_t) io_handle->sector_size )
 			{
-				if( ( off64_t ) short_sector_stream_sector_identifier >= maximum_sat_sector_identifier )
+				if( (off64_t) short_sector_stream_sector_identifier >= maximum_sat_sector_identifier )
 				{
 					libcerror_error_set(
 					 error,

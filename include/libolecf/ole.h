@@ -24,7 +24,7 @@
 
 #include <libolecf/types.h>
 
-#ifdef __cplusplus
+#if defined( __cplusplus )
 extern "C" {
 #endif
 
@@ -102,7 +102,7 @@ enum LIBOLECF_VALUE_TYPES
 	LIBOLECF_VALUE_TYPE_MULTI_VALUE_STRING_UNICODE		= 0x0000101fUL,
 };
 
-#ifdef __cplusplus
+#if defined( __cplusplus )
 }
 #endif
 
