@@ -137,7 +137,7 @@ int libolecf_property_section_free(
 {
 	static char *function = "libolecf_property_section_free";
 
-        if( property_section == NULL )
+	if( property_section == NULL )
 	{
 		libcerror_error_set(
 		 error,
@@ -154,7 +154,7 @@ int libolecf_property_section_free(
 		 */
 		*property_section = NULL;
 	}
-        return( 1 );
+	return( 1 );
 }
 
 /* Frees a property section
@@ -167,7 +167,7 @@ int libolecf_internal_property_section_free(
 	static char *function = "libolecf_internal_property_section_free";
 	int result            = 1;
 
-        if( internal_property_section == NULL )
+	if( internal_property_section == NULL )
 	{
 		libcerror_error_set(
 		 error,
@@ -199,7 +199,7 @@ int libolecf_internal_property_section_free(
 
 		*internal_property_section = NULL;
 	}
-        return( result );
+	return( result );
 }
 
 /* Reads the property section list entry
@@ -765,7 +765,7 @@ int libolecf_property_section_get_class_identifier(
      libcerror_error_t **error )
 {
 	libolecf_internal_property_section_t *internal_property_section = NULL;
-	static char *function                                           = "libolecf_property_section_get_number_of_sections";
+	static char *function                                           = "libolecf_property_section_get_class_identifier";
 
 	if( property_section == NULL )
 	{

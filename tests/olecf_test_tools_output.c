@@ -72,6 +72,110 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the olecftools_output_copyright_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int olecf_test_tools_output_copyright_fprint(
+     void )
+{
+	FILE *stream = NULL;
+
+	/* Test calling the function with a NULL stream
+	 */
+	olecftools_output_copyright_fprint(
+	 NULL );
+
+	/* Test calling the function with a stream
+	 */
+	stream = tmpfile();
+
+	if( stream != NULL )
+	{
+		olecftools_output_copyright_fprint(
+		 stream );
+
+		fclose(
+		 stream );
+	}
+	return( 1 );
+}
+
+/* Tests the olecftools_output_version_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int olecf_test_tools_output_version_fprint(
+     void )
+{
+	FILE *stream = NULL;
+
+	/* Test calling the function with a NULL stream
+	 */
+	olecftools_output_version_fprint(
+	 NULL,
+	 "test" );
+
+	/* Test calling the function with a stream
+	 */
+	stream = tmpfile();
+
+	if( stream != NULL )
+	{
+		/* Test calling the function with a NULL program name
+		 */
+		olecftools_output_version_fprint(
+		 stream,
+		 NULL );
+
+		/* Test calling the function with a program name
+		 */
+		olecftools_output_version_fprint(
+		 stream,
+		 "test" );
+
+		fclose(
+		 stream );
+	}
+	return( 1 );
+}
+
+/* Tests the olecftools_output_detailed_version_fprint function
+ * Returns 1 if successful or 0 if not
+ */
+int olecf_test_tools_output_detailed_version_fprint(
+     void )
+{
+	FILE *stream = NULL;
+
+	/* Test calling the function with a NULL stream
+	 */
+	olecftools_output_detailed_version_fprint(
+	 NULL,
+	 "test" );
+
+	/* Test calling the function with a stream
+	 */
+	stream = tmpfile();
+
+	if( stream != NULL )
+	{
+		/* Test calling the function with a NULL program name
+		 */
+		olecftools_output_detailed_version_fprint(
+		 stream,
+		 NULL );
+
+		/* Test calling the function with a program name
+		 */
+		olecftools_output_detailed_version_fprint(
+		 stream,
+		 "test" );
+
+		fclose(
+		 stream );
+	}
+	return( 1 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -91,11 +195,17 @@ int main(
 	 "olecftools_output_initialize",
 	 olecf_test_tools_output_initialize )
 
-	/* TODO add tests for olecftools_output_copyright_fprint */
+	OLECF_TEST_RUN(
+	 "olecftools_output_copyright_fprint",
+	 olecf_test_tools_output_copyright_fprint )
 
-	/* TODO add tests for olecftools_output_version_fprint */
+	OLECF_TEST_RUN(
+	 "olecftools_output_version_fprint",
+	 olecf_test_tools_output_version_fprint )
 
-	/* TODO add tests for olecftools_output_version_detailed_fprint */
+	OLECF_TEST_RUN(
+	 "olecftools_output_detailed_version_fprint",
+	 olecf_test_tools_output_detailed_version_fprint )
 
 	return( EXIT_SUCCESS );
 

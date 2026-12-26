@@ -138,7 +138,7 @@ int libolecf_property_set_free(
 	static char *function                                   = "libolecf_property_set_free";
 	int result                                              = 1;
 
-        if( property_set == NULL )
+	if( property_set == NULL )
 	{
 		libcerror_error_set(
 		 error,
@@ -171,7 +171,7 @@ int libolecf_property_set_free(
 		memory_free(
 		 internal_property_set );
 	}
-        return( result );
+	return( result );
 }
 
 /* Reads the property set header
@@ -578,7 +578,7 @@ int libolecf_property_set_get_class_identifier(
      libcerror_error_t **error )
 {
 	libolecf_internal_property_set_t *internal_property_set = NULL;
-	static char *function                                   = "libolecf_property_set_get_number_of_sections";
+	static char *function                                   = "libolecf_property_set_get_class_identifier";
 
 	if( property_set == NULL )
 	{

@@ -170,9 +170,9 @@ int libolecf_debug_print_guid_value(
      uint32_t string_format_flags,
      libcerror_error_t **error )
 {
-        system_character_t guid_string[ 48 ];
+	system_character_t guid_string[ 48 ];
 
-        libfguid_identifier_t *guid = NULL;
+	libfguid_identifier_t *guid = NULL;
 	static char *function       = "libolecf_debug_print_guid_value";
 
 	if( libfguid_identifier_initialize(

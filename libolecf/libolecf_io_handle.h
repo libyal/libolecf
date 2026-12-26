@@ -77,6 +77,11 @@ struct libolecf_io_handle
 	/* Value to indicate if abort was signalled
 	 */
 	int abort;
+
+	/* The number of sector chain walk iterations performed so far
+	 * This is used to limit the total work done when walking sector chains
+	 */
+	off64_t sector_chain_walk_iteration_count;
 };
 
 int libolecf_io_handle_initialize(

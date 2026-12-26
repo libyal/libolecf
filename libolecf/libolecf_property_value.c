@@ -119,7 +119,7 @@ int libolecf_property_value_free(
 {
 	static char *function = "libolecf_property_value_free";
 
-        if( property_value == NULL )
+	if( property_value == NULL )
 	{
 		libcerror_error_set(
 		 error,
@@ -136,7 +136,7 @@ int libolecf_property_value_free(
 		 */
 		*property_value = NULL;
 	}
-        return( 1 );
+	return( 1 );
 }
 
 /* Frees a property value
@@ -146,10 +146,10 @@ int libolecf_internal_property_value_free(
      libolecf_internal_property_value_t **internal_property_value,
      libcerror_error_t **error )
 {
-	static char *function = "libolecf_internal_property_set_free";
+	static char *function = "libolecf_internal_property_value_free";
 	int result            = 1;
 
-        if( internal_property_value == NULL )
+	if( internal_property_value == NULL )
 	{
 		libcerror_error_set(
 		 error,
@@ -183,7 +183,7 @@ int libolecf_internal_property_value_free(
 
 		*internal_property_value = NULL;
 	}
-        return( result );
+	return( result );
 }
 
 /* Reads the property value data from the property set stream

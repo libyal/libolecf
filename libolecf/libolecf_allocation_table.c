@@ -276,7 +276,7 @@ int libolecf_allocation_table_get_sector_identifier_by_index(
      uint32_t *sector_identifier,
      libcerror_error_t **error )
 {
-	static char *function = "libolecf_allocation_table_resize";
+	static char *function = "libolecf_allocation_table_get_sector_identifier_by_index";
 
 	if( allocation_table == NULL )
 	{

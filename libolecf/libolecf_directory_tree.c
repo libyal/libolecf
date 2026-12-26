@@ -847,7 +847,7 @@ int libolecf_directory_tree_get_sub_node_by_utf8_name(
 	for( sub_node_index = 0;
 	     sub_node_index < number_of_sub_nodex;
 	     sub_node_index++ )
-        {
+	{
 		if( libcdata_tree_node_get_sub_node_by_index(
 		     directory_tree_node,
 		     sub_node_index,
@@ -980,7 +980,7 @@ int libolecf_directory_tree_get_sub_node_by_utf16_name(
 	for( sub_node_index = 0;
 	     sub_node_index < number_of_sub_nodex;
 	     sub_node_index++ )
-        {
+	{
 		if( libcdata_tree_node_get_sub_node_by_index(
 		     directory_tree_node,
 		     sub_node_index,

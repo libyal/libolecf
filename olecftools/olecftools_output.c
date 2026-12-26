@@ -135,7 +135,7 @@ void olecftools_output_version_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s\n\n",
          program,
@@ -156,7 +156,7 @@ void olecftools_output_detailed_version_fprint(
 	{
 		return;
 	}
-        fprintf(
+	fprintf(
 	 stream,
 	 "%s %s (libolecf %s",
          program,
@@ -213,7 +213,7 @@ void olecftools_output_detailed_version_fprint(
 	 ", libfole %s",
 	 LIBFOLE_VERSION_STRING );
 
-        fprintf(
+	fprintf(
 	 stream,
 	 ")\n\n" );
 }

@@ -55,6 +55,18 @@ struct libolecf_directory_entry
 	 */
 	uint32_t sector_identifier;
 
+	/* The number of sector chain links walked so far
+	 * This is used to cache the sector chain walk to make sequential
+	 * reads of a stream efficient
+	 */
+	off64_t sector_chain_walked_count;
+
+	/* The sector identifier at the walked sector chain position
+	 * This is used to cache the sector chain walk to make sequential
+	 * reads of a stream efficient
+	 */
+	uint32_t sector_chain_walked_sector_identifier;
+
 	/* The size
 	 */
 	uint32_t size;

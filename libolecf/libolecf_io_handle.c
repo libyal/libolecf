@@ -1608,7 +1608,40 @@ ssize_t libolecf_io_handle_read_stream(
 	}
 	sector_identifier = directory_entry->sector_identifier;
 
-	for( sector_identifier_iterator = sector_identifier_index;
+	/* Walking the sector chain is O( the number of chain links ) per read,
+	 * cache the walk to make sequential reads of a stream efficient:
+	 * without caching reading a stream of F bytes in small chunks costs
+	 * O( F^2 / sector_size ) in total work.
+	 */
+	sector_identifier_iterator = sector_identifier_index;
+
+	if( directory_entry->sector_chain_walked_count > 0 )
+	{
+		if( (off64_t) sector_identifier_index >= directory_entry->sector_chain_walked_count )
+		{
+			sector_identifier = directory_entry->sector_chain_walked_sector_identifier;
+			sector_identifier_iterator = sector_identifier_index - (int) directory_entry->sector_chain_walked_count;
+		}
+	}
+	/* The total number of sector chain walk iterations is limited to keep
+	 * the work done while parsing a file within bounds, regardless of the
+	 * access pattern used to read the stream data.
+	 */
+	if( ( (off64_t) io_handle->sector_chain_walk_iteration_count + (off64_t) sector_identifier_iterator )
+	 > (off64_t) LIBOLECF_MAXIMUM_SECTOR_CHAIN_WALK_ITERATIONS )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+		 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+		 "%s: invalid sector chain walk iteration count value out of bounds.",
+		 function );
+
+		return( -1 );
+	}
+	io_handle->sector_chain_walk_iteration_count += sector_identifier_iterator;
+
+	for( ;
 	     sector_identifier_iterator > 0;
 	     sector_identifier_iterator-- )
 	{
@@ -1665,6 +1698,11 @@ ssize_t libolecf_io_handle_read_stream(
 
 			return( -1 );
 		}
+	}
+	if( (off64_t) sector_identifier_index > directory_entry->sector_chain_walked_count )
+	{
+		directory_entry->sector_chain_walked_count = sector_identifier_index;
+		directory_entry->sector_chain_walked_sector_identifier = sector_identifier;
 	}
 	while( size > 0 )
 	{
@@ -1725,6 +1763,24 @@ ssize_t libolecf_io_handle_read_stream(
 
 				return( -1 );
 			}
+			/* The total number of sector chain walk iterations is limited to keep
+			 * the work done while parsing a file within bounds, regardless of the
+			 * access pattern used to read the stream data.
+			 */
+			if( ( (off64_t) io_handle->sector_chain_walk_iteration_count + (read_offset / (off64_t) io_handle->sector_size) )
+			 > (off64_t) LIBOLECF_MAXIMUM_SECTOR_CHAIN_WALK_ITERATIONS )
+			{
+				libcerror_error_set(
+				 error,
+				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+				 LIBCERROR_RUNTIME_ERROR_VALUE_OUT_OF_BOUNDS,
+				 "%s: invalid sector chain walk iteration count value out of bounds.",
+				 function );
+
+				return( -1 );
+			}
+			io_handle->sector_chain_walk_iteration_count += read_offset / (off64_t) io_handle->sector_size;
+
 			short_sector_stream_sector_identifier = io_handle->short_sector_stream_start_sector_identifier;
 
 			while( read_offset >= (off64_t) io_handle->sector_size )

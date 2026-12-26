@@ -106,5 +106,5 @@ enum LIBOLECF_VALUE_TYPES
 }
 #endif
 
-#endif
+#endif /* !defined( _LIBOLECF_OLE_H ) */
 
