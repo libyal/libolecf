@@ -26,8 +26,8 @@
 #include <types.h>
 
 #include "libolecf_extern.h"
-#include "libolecf_libcerror.h"
 #include "libolecf_item.h"
+#include "libolecf_libcerror.h"
 
 #if defined( __cplusplus )
 extern "C" {

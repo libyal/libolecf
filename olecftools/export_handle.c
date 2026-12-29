@@ -96,7 +96,12 @@ int export_handle_initialize(
 		 "%s: unable to clear export handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *export_handle );
+
+		*export_handle = NULL;
+
+		return( -1 );
 	}
 	if( libolecf_file_initialize(
 	     &( ( *export_handle )->input_file ),
@@ -247,6 +252,17 @@ int export_handle_set_ascii_codepage(
 
 		return( -1 );
 	}
+	if( string == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid string.",
+		 function );
+
+		return( -1 );
+	}
 	feature_flags = LIBCLOCALE_CODEPAGE_FEATURE_FLAG_HAVE_KOI8
 	              | LIBCLOCALE_CODEPAGE_FEATURE_FLAG_HAVE_WINDOWS;
 
@@ -361,10 +377,11 @@ int export_handle_set_target_path(
 	}
 	else if( result != 0 )
 	{
-                target_path        = full_target_path;
-                target_path_length = full_target_path_size - 1;
+		target_path        = full_target_path;
+		target_path_length = full_target_path_size - 1;
 	}
-#endif
+#endif /* defined( WINAPI ) */
+
 	if( target_path_length > 0 )
 	{
 		export_handle->target_path = system_string_allocate(
@@ -629,12 +646,12 @@ int export_handle_create_items_export_path(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libcfile_file_exists_wide(
-		  export_handle->items_export_path,
-		  error );
+	          export_handle->items_export_path,
+	          error );
 #else
 	result = libcfile_file_exists(
-		  export_handle->items_export_path,
-		  error );
+	          export_handle->items_export_path,
+	          error );
 #endif
 	if( result == -1 )
 	{
@@ -1012,22 +1029,22 @@ int export_handle_export_item(
 
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 		result = libcpath_path_join_wide(
-			  &item_path,
-			  &item_path_size,
-			  export_path,
-			  export_path_length,
-			  item_name,
-			  item_name_size - 1,
-			  error );
+		          &item_path,
+		          &item_path_size,
+		          export_path,
+		          export_path_length,
+		          item_name,
+		          item_name_size - 1,
+		          error );
 #else
 		result = libcpath_path_join(
-			  &item_path,
-			  &item_path_size,
-			  export_path,
-			  export_path_length,
-			  item_name,
-			  item_name_size - 1,
-			  error );
+		          &item_path,
+		          &item_path_size,
+		          export_path,
+		          export_path_length,
+		          item_name,
+		          item_name_size - 1,
+		          error );
 #endif
 		if( result != 1 )
 		{
@@ -1190,16 +1207,16 @@ int export_handle_export_item(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libcfile_file_open_wide(
-		  stream_data_file,
-		  target_path,
-		  LIBCFILE_OPEN_WRITE,
-		  error );
+	          stream_data_file,
+	          target_path,
+	          LIBCFILE_OPEN_WRITE,
+	          error );
 #else
 	result = libcfile_file_open(
-		  stream_data_file,
-		  target_path,
-		  LIBCFILE_OPEN_WRITE,
-		  error );
+	          stream_data_file,
+	          target_path,
+	          LIBCFILE_OPEN_WRITE,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -1551,7 +1568,7 @@ int export_handle_export_file(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_IO,
 		 LIBCERROR_IO_ERROR_WRITE_FAILED,
-		 "%s: unable to create directory: %" PRIs_SYSTEM "",
+		 "%s: unable to create directory: %" PRIs_SYSTEM ".",
 		 function,
 		 export_handle->items_export_path );
 

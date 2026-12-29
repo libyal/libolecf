@@ -101,7 +101,12 @@ int info_handle_initialize(
 		 "%s: unable to clear info handle.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *info_handle );
+
+		*info_handle = NULL;
+
+		return( -1 );
 	}
 	if( libolecf_file_initialize(
 	     &( ( *info_handle )->input_file ),
@@ -237,6 +242,17 @@ int info_handle_set_ascii_codepage(
 		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
 		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
 		 "%s: invalid info handle.",
+		 function );
+
+		return( -1 );
+	}
+	if( string == NULL )
+	{
+		libcerror_error_set(
+		 error,
+		 LIBCERROR_ERROR_DOMAIN_ARGUMENTS,
+		 LIBCERROR_ARGUMENT_ERROR_INVALID_VALUE,
+		 "%s: invalid string.",
 		 function );
 
 		return( -1 );
@@ -885,9 +901,9 @@ int info_handle_compound_object_fprint(
 	 "Compound object:\n" );
 
 #if defined( TODO )
-	/* TODO find the corresponding item */
-
-	/* TODO move this into separate info handle functions */
+	/* TODO find the corresponding item
+	 * TODO move this into separate info handle functions
+	 */
 	if( ( name_size == 9 )
 	 && ( memory_compare(
 	       "\001CompObj",
@@ -910,8 +926,10 @@ int info_handle_compound_object_fprint(
 			goto on_error;
 		}
 	}
-	/* TODO print the data*/
-#endif
+	/* TODO print the data
+	 */
+#endif /* defined( TODO ) */
+
 	fprintf(
 	 info_handle->notify_stream,
 	 "\n" );
@@ -1522,18 +1540,18 @@ int info_handle_property_value_fprint(
 			}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 			result = libfdatetime_filetime_copy_to_utf16_string(
-				  filetime,
-				  (uint16_t *) date_time_string,
-				  48,
-				  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-				  error );
+			          filetime,
+			          (uint16_t *) date_time_string,
+			          48,
+			          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+			          error );
 #else
 			result = libfdatetime_filetime_copy_to_utf8_string(
-				  filetime,
-				  (uint8_t *) date_time_string,
-				  48,
-				  LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
-				  error );
+			          filetime,
+			          (uint8_t *) date_time_string,
+			          48,
+			          LIBFDATETIME_STRING_FORMAT_TYPE_CTIME | LIBFDATETIME_STRING_FORMAT_FLAG_DATE_TIME_NANO_SECONDS,
+			          error );
 #endif
 			if( result != 1 )
 			{
@@ -1568,7 +1586,8 @@ int info_handle_property_value_fprint(
 
 		case LIBOLECF_VALUE_TYPE_CLIPBOARD_FORMAT:
 		default:
-/* TODO print as data */
+			/* TODO print as data
+			 */
 			break;
 	}
 	fprintf(
@@ -1667,18 +1686,18 @@ int info_handle_property_section_fprint(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libfguid_identifier_copy_to_utf16_string(
-		  guid,
-		  (uint16_t *) guid_string,
-		  48,
-		  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-		  error );
+	          guid,
+	          (uint16_t *) guid_string,
+	          48,
+	          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+	          error );
 #else
 	result = libfguid_identifier_copy_to_utf8_string(
-		  guid,
-		  (uint8_t *) guid_string,
-		  48,
-		  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-		  error );
+	          guid,
+	          (uint8_t *) guid_string,
+	          48,
+	          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -1881,18 +1900,18 @@ int info_handle_property_set_fprint(
 	}
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
 	result = libfguid_identifier_copy_to_utf16_string(
-		  guid,
-		  (uint16_t *) guid_string,
-		  48,
-		  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-		  error );
+	          guid,
+	          (uint16_t *) guid_string,
+	          48,
+	          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+	          error );
 #else
 	result = libfguid_identifier_copy_to_utf8_string(
-		  guid,
-		  (uint8_t *) guid_string,
-		  48,
-		  LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
-		  error );
+	          guid,
+	          (uint8_t *) guid_string,
+	          48,
+	          LIBFGUID_STRING_FORMAT_FLAG_USE_LOWER_CASE,
+	          error );
 #endif
 	if( result != 1 )
 	{
@@ -2138,7 +2157,7 @@ int info_handle_document_summary_information_fprint(
 			return( 1 );
 		}
 	}
-	/* Using \005 because \x05 also absorbes the D
+	/* Using \005 because \x05 also absorbs the D
 	 */
 	result = libolecf_item_get_sub_item_by_utf8_name(
 	          info_handle->root_item,

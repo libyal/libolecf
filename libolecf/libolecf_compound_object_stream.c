@@ -27,10 +27,10 @@
 #include "libolecf_compound_object_stream.h"
 #include "libolecf_definitions.h"
 #include "libolecf_directory_entry.h"
+#include "libolecf_io_handle.h"
+#include "libolecf_item.h"
 #include "libolecf_libcerror.h"
 #include "libolecf_libcnotify.h"
-#include "libolecf_item.h"
-#include "libolecf_io_handle.h"
 
 #include "olecf_compound_object.h"
 
@@ -168,7 +168,8 @@ int libolecf_compound_object_stream_read(
 		 20,
 		 0 );
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	/* User type string
 	 */
 	read_count = libolecf_io_handle_read_stream(
@@ -262,7 +263,8 @@ int libolecf_compound_object_stream_read(
 
 		goto on_error;
 	}
-/* TODO do something with string */
+	/* TODO do something with string
+	 */
 
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )
@@ -327,10 +329,12 @@ int libolecf_compound_object_stream_read(
 	if( ( clipboard_data_size == 0xffffffeUL )
 	 || ( clipboard_data_size == 0xfffffffUL ) )
 	{
-		/* TODO change this quick-fix */
+		/* TODO change this quick-fix
+		 */
 		clipboard_data_size = 4;
 	}
-	/* TODO change this quick-fix: add else */
+	/* TODO change this quick-fix: add else
+	 */
 	if( clipboard_data_size > 0x190 )
 	{
 		libcerror_error_set(
@@ -357,7 +361,7 @@ int libolecf_compound_object_stream_read(
 			goto on_error;
 		}
 		clipboard_data = (uint8_t *) memory_allocate(
-					      sizeof( uint8_t ) * clipboard_data_size );
+		                              sizeof( uint8_t ) * clipboard_data_size );
 
 		if( clipboard_data == NULL )
 		{
@@ -371,15 +375,15 @@ int libolecf_compound_object_stream_read(
 			goto on_error;
 		}
 		read_count = libolecf_io_handle_read_stream(
-			      internal_item->io_handle,
-			      internal_item->file_io_handle,
+		              internal_item->io_handle,
+		              internal_item->file_io_handle,
 		              internal_item->file->sat,
 		              internal_item->file->ssat,
-			      internal_item->directory_entry,
-			      &( internal_item->current_offset ),
-			      clipboard_data,
-			      clipboard_data_size,
-			      error );
+		              internal_item->directory_entry,
+		              &( internal_item->current_offset ),
+		              clipboard_data,
+		              clipboard_data_size,
+		              error );
 
 		if( read_count != (ssize_t) clipboard_data_size )
 		{
@@ -412,15 +416,15 @@ int libolecf_compound_object_stream_read(
 	/* Reserved string
 	 */
 	read_count = libolecf_io_handle_read_stream(
-		      internal_item->io_handle,
-		      internal_item->file_io_handle,
+	              internal_item->io_handle,
+	              internal_item->file_io_handle,
 	              internal_item->file->sat,
 	              internal_item->file->ssat,
-		      internal_item->directory_entry,
-		      &( internal_item->current_offset ),
-		      (uint8_t *) size_data,
-		      4,
-		      error );
+	              internal_item->directory_entry,
+	              &( internal_item->current_offset ),
+	              (uint8_t *) size_data,
+	              4,
+	              error );
 
 	if( read_count != (ssize_t) 4 )
 	{
@@ -468,7 +472,7 @@ int libolecf_compound_object_stream_read(
 			goto on_error;
 		}
 		reserved_string = (uint8_t *) memory_allocate(
-					       sizeof( uint8_t ) * reserved_string_size );
+		                               sizeof( uint8_t ) * reserved_string_size );
 
 		if( reserved_string == NULL )
 		{
@@ -482,15 +486,15 @@ int libolecf_compound_object_stream_read(
 			goto on_error;
 		}
 		read_count = libolecf_io_handle_read_stream(
-			      internal_item->io_handle,
-			      internal_item->file_io_handle,
+		              internal_item->io_handle,
+		              internal_item->file_io_handle,
 		              internal_item->file->sat,
 		              internal_item->file->ssat,
-			      internal_item->directory_entry,
-			      &( internal_item->current_offset ),
-			      reserved_string,
-			      reserved_string_size,
-			      error );
+		              internal_item->directory_entry,
+		              &( internal_item->current_offset ),
+		              reserved_string,
+		              reserved_string_size,
+		              error );
 
 		if( read_count != (ssize_t) reserved_string_size )
 		{
@@ -525,15 +529,15 @@ int libolecf_compound_object_stream_read(
 		/* Unicode user type string
 		 */
 		read_count = libolecf_io_handle_read_stream(
-			      internal_item->io_handle,
-			      internal_item->file_io_handle,
+		              internal_item->io_handle,
+		              internal_item->file_io_handle,
 		              internal_item->file->sat,
 		              internal_item->file->ssat,
-			      internal_item->directory_entry,
-			      &( internal_item->current_offset ),
-			      (uint8_t *) size_data,
-			      4,
-			      error );
+		              internal_item->directory_entry,
+		              &( internal_item->current_offset ),
+		              (uint8_t *) size_data,
+		              4,
+		              error );
 
 		if( read_count != (ssize_t) 4 )
 		{
@@ -574,15 +578,15 @@ int libolecf_compound_object_stream_read(
 		/* Unicode user type string
 		 */
 		read_count = libolecf_io_handle_read_stream(
-			      internal_item->io_handle,
-			      internal_item->file_io_handle,
+		              internal_item->io_handle,
+		              internal_item->file_io_handle,
 		              internal_item->file->sat,
 		              internal_item->file->ssat,
-			      internal_item->directory_entry,
-			      &( internal_item->current_offset ),
-			      (uint8_t *) size_data,
-			      4,
-			      error );
+		              internal_item->directory_entry,
+		              &( internal_item->current_offset ),
+		              (uint8_t *) size_data,
+		              4,
+		              error );
 
 		if( read_count != (ssize_t) 4 )
 		{
@@ -630,7 +634,7 @@ int libolecf_compound_object_stream_read(
 				goto on_error;
 			}
 			user_type_string = (uint8_t *) memory_allocate(
-							sizeof( uint8_t ) * user_type_string_size );
+			                                sizeof( uint8_t ) * user_type_string_size );
 
 			if( user_type_string == NULL )
 			{
@@ -644,15 +648,15 @@ int libolecf_compound_object_stream_read(
 				goto on_error;
 			}
 			read_count = libolecf_io_handle_read_stream(
-				      internal_item->io_handle,
-				      internal_item->file_io_handle,
+			              internal_item->io_handle,
+			              internal_item->file_io_handle,
 			              internal_item->file->sat,
 			              internal_item->file->ssat,
-				      internal_item->directory_entry,
-				      &( internal_item->current_offset ),
-				      user_type_string,
-				      user_type_string_size,
-				      error );
+			              internal_item->directory_entry,
+			              &( internal_item->current_offset ),
+			              user_type_string,
+			              user_type_string_size,
+			              error );
 
 			if( read_count != (ssize_t) user_type_string_size )
 			{
@@ -665,7 +669,8 @@ int libolecf_compound_object_stream_read(
 
 				goto on_error;
 			}
-			/* TODO do something with string */
+			/* TODO do something with string
+			 */
 
 #if defined( HAVE_DEBUG_OUTPUT )
 			if( libcnotify_verbose != 0 )
@@ -684,15 +689,15 @@ int libolecf_compound_object_stream_read(
 		/* Unicode clipboard data
 		 */
 		read_count = libolecf_io_handle_read_stream(
-			      internal_item->io_handle,
-			      internal_item->file_io_handle,
+		              internal_item->io_handle,
+		              internal_item->file_io_handle,
 		              internal_item->file->sat,
 		              internal_item->file->ssat,
-			      internal_item->directory_entry,
-			      &( internal_item->current_offset ),
-			      (uint8_t *) size_data,
-			      4,
-			      error );
+		              internal_item->directory_entry,
+		              &( internal_item->current_offset ),
+		              (uint8_t *) size_data,
+		              4,
+		              error );
 
 		if( read_count != (ssize_t) 4 )
 		{
@@ -730,10 +735,12 @@ int libolecf_compound_object_stream_read(
 		if( ( clipboard_data_size == 0xffffffeUL )
 		 || ( clipboard_data_size == 0xfffffffUL ) )
 		{
-			/* TODO change this quick-fix */
+			/* TODO change this quick-fix
+			 */
 			clipboard_data_size = 4;
 		}
-		/* TODO change this quick-fix: add else */
+		/* TODO change this quick-fix: add else
+		 */
 		if( clipboard_data_size > 0x190 )
 		{
 			libcerror_error_set(
@@ -760,7 +767,7 @@ int libolecf_compound_object_stream_read(
 				goto on_error;
 			}
 			clipboard_data = (uint8_t *) memory_allocate(
-						      sizeof( uint8_t ) * clipboard_data_size );
+			                              sizeof( uint8_t ) * clipboard_data_size );
 
 			if( clipboard_data == NULL )
 			{
@@ -774,15 +781,15 @@ int libolecf_compound_object_stream_read(
 				goto on_error;
 			}
 			read_count = libolecf_io_handle_read_stream(
-				      internal_item->io_handle,
-				      internal_item->file_io_handle,
+			              internal_item->io_handle,
+			              internal_item->file_io_handle,
 			              internal_item->file->sat,
 			              internal_item->file->ssat,
-				      internal_item->directory_entry,
-				      &( internal_item->current_offset ),
-				      clipboard_data,
-				      clipboard_data_size,
-				      error );
+			              internal_item->directory_entry,
+			              &( internal_item->current_offset ),
+			              clipboard_data,
+			              clipboard_data_size,
+			              error );
 
 			if( read_count != (ssize_t) clipboard_data_size )
 			{
@@ -815,15 +822,15 @@ int libolecf_compound_object_stream_read(
 		/* Unicode reserved string
 		 */
 		read_count = libolecf_io_handle_read_stream(
-			      internal_item->io_handle,
-			      internal_item->file_io_handle,
+		              internal_item->io_handle,
+		              internal_item->file_io_handle,
 		              internal_item->file->sat,
 		              internal_item->file->ssat,
-			      internal_item->directory_entry,
-			      &( internal_item->current_offset ),
-			      (uint8_t *) size_data,
-			      4,
-			      error );
+		              internal_item->directory_entry,
+		              &( internal_item->current_offset ),
+		              (uint8_t *) size_data,
+		              4,
+		              error );
 
 		if( read_count != (ssize_t) 4 )
 		{
@@ -871,7 +878,7 @@ int libolecf_compound_object_stream_read(
 				goto on_error;
 			}
 			reserved_string = (uint8_t *) memory_allocate(
-						       sizeof( uint8_t ) * reserved_string_size );
+			                               sizeof( uint8_t ) * reserved_string_size );
 
 			if( reserved_string == NULL )
 			{
@@ -885,15 +892,15 @@ int libolecf_compound_object_stream_read(
 				goto on_error;
 			}
 			read_count = libolecf_io_handle_read_stream(
-				      internal_item->io_handle,
-				      internal_item->file_io_handle,
+			              internal_item->io_handle,
+			              internal_item->file_io_handle,
 			              internal_item->file->sat,
 			              internal_item->file->ssat,
-				      internal_item->directory_entry,
-				      &( internal_item->current_offset ),
-				      reserved_string,
-				      reserved_string_size,
-				      error );
+			              internal_item->directory_entry,
+			              &( internal_item->current_offset ),
+			              reserved_string,
+			              reserved_string_size,
+			              error );
 
 			if( read_count != (ssize_t) reserved_string_size )
 			{
@@ -957,15 +964,15 @@ int libolecf_compound_object_stream_read(
 			goto on_error;
 		}
 		read_count = libolecf_io_handle_read_stream(
-			      internal_item->io_handle,
-			      internal_item->file_io_handle,
+		              internal_item->io_handle,
+		              internal_item->file_io_handle,
 		              internal_item->file->sat,
 		              internal_item->file->ssat,
-			      internal_item->directory_entry,
-			      &( internal_item->current_offset ),
-			      trailing_data,
-			      trailing_data_size,
-			      error );
+		              internal_item->directory_entry,
+		              &( internal_item->current_offset ),
+		              trailing_data,
+		              trailing_data_size,
+		              error );
 
 		if( read_count != (ssize_t) trailing_data_size )
 		{
@@ -995,7 +1002,8 @@ int libolecf_compound_object_stream_read(
 
 		trailing_data = NULL;
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	return( 1 );
 
 on_error:

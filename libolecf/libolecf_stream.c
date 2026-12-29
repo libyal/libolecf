@@ -25,9 +25,9 @@
 
 #include "libolecf_definitions.h"
 #include "libolecf_directory_entry.h"
-#include "libolecf_libcerror.h"
-#include "libolecf_item.h"
 #include "libolecf_io_handle.h"
+#include "libolecf_item.h"
+#include "libolecf_libcerror.h"
 #include "libolecf_stream.h"
 
 /* Reads stream data from the current offset into a buffer
@@ -130,7 +130,7 @@ ssize_t libolecf_stream_read_buffer(
 	if( ( size > (size64_t) internal_item->directory_entry->size )
 	 || ( (size64_t) internal_item->current_offset > ( (size64_t) internal_item->directory_entry->size - size ) ) )
 	{
-		size = (size_t)( (off64_t) internal_item->directory_entry->size - internal_item->current_offset );
+		size = (size_t) ( (off64_t) internal_item->directory_entry->size - internal_item->current_offset );
 	}
 	read_count = libolecf_io_handle_read_stream(
 	              internal_item->io_handle,

@@ -104,7 +104,7 @@ PyTypeObject pyolecf_property_set_stream_type_object = {
 	/* tp_flags */
 	Py_TPFLAGS_DEFAULT,
 	/* tp_doc */
-	"pyolecf propery set stream object (wraps libolecf_item_t type 0x02)",
+	"pyolecf property set stream object (wraps libolecf_item_t type 0x02)",
 	/* tp_traverse */
 	0,
 	/* tp_clear */

@@ -98,7 +98,10 @@ int libolecf_property_set_initialize(
 		 "%s: unable to clear property set.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_property_set );
+
+		return( -1 );
 	}
 	if( libcdata_array_initialize(
 	     &( internal_property_set->sections ),
@@ -306,7 +309,8 @@ int libolecf_property_set_read_header_data(
 
 		return( -1 );
 	}
-/* TODO make sure the class identifier is set in little endian */
+	/* TODO make sure the class identifier is set in little endian
+	 */
 
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )

@@ -21,18 +21,24 @@
 
 #include <common.h>
 #include <file_stream.h>
+#include <memory.h>
 #include <types.h>
 
 #if defined( HAVE_STDLIB_H ) || defined( WINAPI )
 #include <stdlib.h>
 #endif
 
+#include "olecf_test_data.h"
+#include "olecf_test_functions.h"
+#include "olecf_test_libbfio.h"
 #include "olecf_test_libcerror.h"
 #include "olecf_test_libolecf.h"
 #include "olecf_test_macros.h"
 #include "olecf_test_memory.h"
 #include "olecf_test_unused.h"
 
+#include "../libolecf/libolecf_definitions.h"
+#include "../libolecf/libolecf_item.h"
 #include "../libolecf/libolecf_property_set.h"
 
 uint8_t olecf_test_property_set_data1[ 28 ] = {
@@ -721,6 +727,368 @@ on_error:
 	return( 0 );
 }
 
+/* Tests the libolecf_property_set_read and get_section_by_index functions
+ * Returns 1 if successful or 0 if not
+ */
+int olecf_test_property_set_read_and_get_section(
+     void )
+{
+	libbfio_handle_t *file_io_handle              = NULL;
+	libcerror_error_t *error                      = NULL;
+	libolecf_file_t *file                         = NULL;
+	libolecf_internal_item_t *internal_item       = NULL;
+	libolecf_item_t *empty_item                   = NULL;
+	libolecf_item_t *summary_item                 = NULL;
+	libolecf_property_section_t *property_section = NULL;
+	libolecf_property_set_t *property_set         = NULL;
+	uint8_t *file_data                            = NULL;
+	size_t file_size                              = 0;
+	int number_of_sections                        = 0;
+	int result                                    = 0;
+
+	file_data = olecf_test_data_generate_file(
+	             &file_size,
+	             LIBOLECF_ENDIAN_LITTLE );
+
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
+	 "file_data",
+	 file_data );
+
+	result = olecf_test_open_file_io_handle(
+	          &file_io_handle,
+	          file_data,
+	          file_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_file_initialize(
+	          &file,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_file_open_file_io_handle(
+	          file,
+	          file_io_handle,
+	          LIBOLECF_OPEN_READ,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_file_get_item_by_utf8_path(
+	          file,
+	          (uint8_t *) "\\\005SummaryInformation",
+	          20,
+	          &summary_item,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_file_get_item_by_utf8_path(
+	          file,
+	          (uint8_t *) "\\SubStorage\\EmptyStream",
+	          23,
+	          &empty_item,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	internal_item = (libolecf_internal_item_t *) summary_item;
+
+	result = libolecf_property_set_initialize(
+	          &property_set,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	/* Test regular read
+	 */
+	result = libolecf_property_set_read(
+	          property_set,
+	          internal_item->io_handle,
+	          summary_item,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	OLECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	result = libolecf_property_set_get_number_of_sections(
+	          property_set,
+	          &number_of_sections,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "number_of_sections",
+	 number_of_sections,
+	 1 );
+
+	/* Test get_section_by_index regular and error cases
+	 */
+	result = libolecf_property_set_get_section_by_index(
+	          property_set,
+	          0,
+	          &property_section,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
+	 "property_section",
+	 property_section );
+
+	result = libolecf_property_set_get_section_by_index(
+	          property_set,
+	          0,
+	          &property_section,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libolecf_property_section_free(
+	          &property_section,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_property_set_get_section_by_index(
+	          NULL,
+	          0,
+	          &property_section,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libolecf_property_set_get_section_by_index(
+	          property_set,
+	          0,
+	          NULL,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libolecf_property_set_get_section_by_index(
+	          property_set,
+	          -1,
+	          &property_section,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libolecf_property_set_get_section_by_index(
+	          property_set,
+	          99,
+	          &property_section,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Test libolecf_property_set_read error cases
+	 */
+	result = libolecf_property_set_read(
+	          NULL,
+	          internal_item->io_handle,
+	          summary_item,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = libolecf_property_set_read(
+	          property_set,
+	          internal_item->io_handle,
+	          empty_item,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	/* Clean up
+	 */
+	result = libolecf_property_set_free(
+	          &property_set,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_item_free(
+	          &empty_item,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_item_free(
+	          &summary_item,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_file_close(
+	          file,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libolecf_file_free(
+	          &file,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = olecf_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	memory_free(
+	 file_data );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( property_section != NULL )
+	{
+		libolecf_property_section_free(
+		 &property_section,
+		 NULL );
+	}
+	if( property_set != NULL )
+	{
+		libolecf_property_set_free(
+		 &property_set,
+		 NULL );
+	}
+	if( empty_item != NULL )
+	{
+		libolecf_item_free(
+		 &empty_item,
+		 NULL );
+	}
+	if( summary_item != NULL )
+	{
+		libolecf_item_free(
+		 &summary_item,
+		 NULL );
+	}
+	if( file != NULL )
+	{
+		libolecf_file_free(
+		 &file,
+		 NULL );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( file_data != NULL )
+	{
+		memory_free(
+		 file_data );
+	}
+	return( 0 );
+}
+
 #endif /* defined( __GNUC__ ) && !defined( LIBOLECF_DLL_IMPORT ) */
 
 /* The main program
@@ -756,7 +1124,9 @@ int main(
 	 "libolecf_property_set_read_header_data",
 	 olecf_test_property_set_read_header_data );
 
-	/* TODO: add tests for libolecf_property_set_read */
+	OLECF_TEST_RUN(
+	 "libolecf_property_set_read_and_get_section",
+	 olecf_test_property_set_read_and_get_section );
 
 	OLECF_TEST_RUN(
 	 "libolecf_property_set_get_class_identifier",
@@ -765,8 +1135,6 @@ int main(
 	OLECF_TEST_RUN(
 	 "libolecf_property_set_get_number_of_sections",
 	 olecf_test_property_set_get_number_of_sections );
-
-	/* TODO: add tests for libolecf_property_set_get_section_by_index */
 
 #endif /* defined( __GNUC__ ) && !defined( LIBOLECF_DLL_IMPORT ) */
 

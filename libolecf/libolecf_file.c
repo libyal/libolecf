@@ -32,8 +32,8 @@
 #include "libolecf_directory_tree.h"
 #include "libolecf_file.h"
 #include "libolecf_file_header.h"
-#include "libolecf_item.h"
 #include "libolecf_io_handle.h"
+#include "libolecf_item.h"
 #include "libolecf_libbfio.h"
 #include "libolecf_libcdata.h"
 #include "libolecf_libcerror.h"
@@ -100,7 +100,10 @@ int libolecf_file_initialize(
 		 "%s: unable to clear file.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_file );
+
+		return( -1 );
 	}
 	if( libolecf_io_handle_initialize(
 	     &( internal_file->io_handle ),
@@ -600,7 +603,7 @@ on_error:
 	{
 		libbfio_handle_close(
 		 file_io_handle,
-		 error );
+		 NULL );
 
 		internal_file->file_io_handle_opened_in_library = 0;
 	}
@@ -664,7 +667,8 @@ int libolecf_file_close(
 			}
 		}
 	}
-#endif
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
 	if( internal_file->file_io_handle_opened_in_library != 0 )
 	{
 		if( libbfio_handle_close(
@@ -1752,69 +1756,72 @@ int libolecf_file_get_item_by_utf8_path(
 	{
 		result = 1;
 	}
-	else while( utf8_string_index < utf8_string_length )
+	else
 	{
-		utf8_string_segment        = (uint8_t *) &( utf8_string[ utf8_string_index ] );
-		utf8_string_segment_length = utf8_string_index;
-
 		while( utf8_string_index < utf8_string_length )
 		{
-			if( libuna_unicode_character_copy_from_utf8(
-			     &unicode_character,
-			     utf8_string,
-			     utf8_string_length,
-			     &utf8_string_index,
-			     error ) != 1 )
+			utf8_string_segment        = (uint8_t *) &( utf8_string[ utf8_string_index ] );
+			utf8_string_segment_length = utf8_string_index;
+
+			while( utf8_string_index < utf8_string_length )
+			{
+				if( libuna_unicode_character_copy_from_utf8(
+				     &unicode_character,
+				     utf8_string,
+				     utf8_string_length,
+				     &utf8_string_index,
+				     error ) != 1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
+					 "%s: unable to copy UTF-8 string to Unicode character.",
+					 function );
+
+					return( -1 );
+				}
+				if( ( unicode_character == (libuna_unicode_character_t) LIBOLECF_SEPARATOR )
+				 || ( unicode_character == 0 ) )
+				{
+					utf8_string_segment_length += 1;
+
+					break;
+				}
+			}
+			utf8_string_segment_length = utf8_string_index - utf8_string_segment_length;
+
+			if( utf8_string_segment_length == 0 )
+			{
+				result = 0;
+			}
+			else
+			{
+				result = libolecf_directory_tree_get_sub_node_by_utf8_name(
+				          directory_tree_node,
+				          utf8_string_segment,
+				          utf8_string_segment_length,
+				          internal_file->io_handle->byte_order,
+				          &sub_directory_tree_node,
+				          error );
+			}
+			if( result == -1 )
 			{
 				libcerror_error_set(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
-				 "%s: unable to copy UTF-8 string to Unicode character.",
+				 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+				 "%s: unable to retrieve directory tree sub node by UTF-8 name.",
 				 function );
 
 				return( -1 );
 			}
-			if( ( unicode_character == (libuna_unicode_character_t) LIBOLECF_SEPARATOR )
-			 || ( unicode_character == 0 ) )
+			else if( result == 0 )
 			{
-				utf8_string_segment_length += 1;
-
 				break;
 			}
+			directory_tree_node = sub_directory_tree_node;
 		}
-		utf8_string_segment_length = utf8_string_index - utf8_string_segment_length;
-
-		if( utf8_string_segment_length == 0 )
-		{
-			result = 0;
-		}
-		else
-		{
-			result = libolecf_directory_tree_get_sub_node_by_utf8_name(
-				  directory_tree_node,
-				  utf8_string_segment,
-				  utf8_string_segment_length,
-				  internal_file->io_handle->byte_order,
-				  &sub_directory_tree_node,
-				  error );
-		}
-		if( result == -1 )
-		{
-			libcerror_error_set(
-			 error,
-			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-			 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-			 "%s: unable to retrieve directory tree sub node by UTF-8 name.",
-			 function );
-
-			return( -1 );
-		}
-		else if( result == 0 )
-		{
-			break;
-		}
-		directory_tree_node = sub_directory_tree_node;
 	}
 	if( result != 0 )
 	{
@@ -1922,69 +1929,72 @@ int libolecf_file_get_item_by_utf16_path(
 	{
 		result = 1;
 	}
-	else while( utf16_string_index < utf16_string_length )
+	else
 	{
-		utf16_string_segment        = (uint16_t *) &( utf16_string[ utf16_string_index ] );
-		utf16_string_segment_length = utf16_string_index;
-
 		while( utf16_string_index < utf16_string_length )
 		{
-			if( libuna_unicode_character_copy_from_utf16(
-			     &unicode_character,
-			     utf16_string,
-			     utf16_string_length,
-			     &utf16_string_index,
-			     error ) != 1 )
+			utf16_string_segment        = (uint16_t *) &( utf16_string[ utf16_string_index ] );
+			utf16_string_segment_length = utf16_string_index;
+
+			while( utf16_string_index < utf16_string_length )
+			{
+				if( libuna_unicode_character_copy_from_utf16(
+				     &unicode_character,
+				     utf16_string,
+				     utf16_string_length,
+				     &utf16_string_index,
+				     error ) != 1 )
+				{
+					libcerror_error_set(
+					 error,
+					 LIBCERROR_ERROR_DOMAIN_RUNTIME,
+					 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
+					 "%s: unable to copy UTF-16 string to Unicode character.",
+					 function );
+
+					return( -1 );
+				}
+				if( ( unicode_character == (libuna_unicode_character_t) LIBOLECF_SEPARATOR )
+				 || ( unicode_character == 0 ) )
+				{
+					utf16_string_segment_length += 1;
+
+					break;
+				}
+			}
+			utf16_string_segment_length = utf16_string_index - utf16_string_segment_length;
+
+			if( utf16_string_segment_length == 0 )
+			{
+				result = 0;
+			}
+			else
+			{
+				result = libolecf_directory_tree_get_sub_node_by_utf16_name(
+				          directory_tree_node,
+				          utf16_string_segment,
+				          utf16_string_segment_length,
+				          internal_file->io_handle->byte_order,
+				          &sub_directory_tree_node,
+				          error );
+			}
+			if( result == -1 )
 			{
 				libcerror_error_set(
 				 error,
 				 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-				 LIBCERROR_RUNTIME_ERROR_COPY_FAILED,
-				 "%s: unable to copy UTF-16 string to Unicode character.",
+				 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
+				 "%s: unable to retrieve directory tree sub node by UTF-16 name.",
 				 function );
 
 				return( -1 );
 			}
-			if( ( unicode_character == (libuna_unicode_character_t) LIBOLECF_SEPARATOR )
-			 || ( unicode_character == 0 ) )
+			else if( result == 0 )
 			{
-				utf16_string_segment_length += 1;
-
 				break;
 			}
+			directory_tree_node = sub_directory_tree_node;
 		}
-		utf16_string_segment_length = utf16_string_index - utf16_string_segment_length;
-
-		if( utf16_string_segment_length == 0 )
-		{
-			result = 0;
-		}
-		else
-		{
-			result = libolecf_directory_tree_get_sub_node_by_utf16_name(
-				  directory_tree_node,
-				  utf16_string_segment,
-				  utf16_string_segment_length,
-				  internal_file->io_handle->byte_order,
-				  &sub_directory_tree_node,
-				  error );
-		}
-		if( result == -1 )
-		{
-			libcerror_error_set(
-			 error,
-			 LIBCERROR_ERROR_DOMAIN_RUNTIME,
-			 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-			 "%s: unable to retrieve directory tree sub node by UTF-16 name.",
-			 function );
-
-			return( -1 );
-		}
-		else if( result == 0 )
-		{
-			break;
-		}
-		directory_tree_node = sub_directory_tree_node;
 	}
 	if( result != 0 )
 	{

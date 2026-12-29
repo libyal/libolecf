@@ -30,6 +30,7 @@
 #include <stdlib.h>
 #endif
 
+#include "olecf_test_data.h"
 #include "olecf_test_functions.h"
 #include "olecf_test_getopt.h"
 #include "olecf_test_libbfio.h"
@@ -2530,12 +2531,11 @@ on_error:
 int olecf_test_file_get_unallocated_block(
      libolecf_file_t *file )
 {
+	libcerror_error_t *error         = NULL;
+	off64_t offset                   = 0;
+	size64_t size                    = 0;
 	int number_of_unallocated_blocks = 0;
-
-	libcerror_error_t *error   = NULL;
-	off64_t offset             = 0;
-	size64_t size              = 0;
-	int result                 = 0;
+	int result                       = 0;
 
 	/* Test regular cases
 	 */
@@ -2838,7 +2838,7 @@ int olecf_test_file_root_and_sub_items(
 	if( utf8_name_size > 0 )
 	{
 		utf8_name = (uint8_t *) memory_allocate(
-		                     sizeof( uint8_t ) * ( utf8_name_size + 1 ) );
+		                         sizeof( uint8_t ) * ( utf8_name_size + 1 ) );
 
 		if( utf8_name == NULL )
 		{
@@ -3693,10 +3693,10 @@ int olecf_test_file_root_and_sub_items(
 			 error );
 
 			seek_offset = libolecf_stream_seek_offset(
-			              stream_item,
-			              0,
-			              SEEK_SET,
-			              &error );
+			               stream_item,
+			               0,
+			               SEEK_SET,
+			               &error );
 
 			OLECF_TEST_ASSERT_EQUAL_SSIZE(
 			 "seek_offset",
@@ -3708,10 +3708,10 @@ int olecf_test_file_root_and_sub_items(
 			 error );
 
 			seek_offset = libolecf_stream_seek_offset(
-			              stream_item,
-			              -1,
-			              SEEK_SET,
-			              &error );
+			               stream_item,
+			               -1,
+			               SEEK_SET,
+			               &error );
 
 			OLECF_TEST_ASSERT_EQUAL_SSIZE(
 			 "seek_offset",
@@ -3726,10 +3726,10 @@ int olecf_test_file_root_and_sub_items(
 			 &error );
 
 			seek_offset = libolecf_stream_seek_offset(
-			              stream_item,
-			              0,
-			              -8,
-			              &error );
+			               stream_item,
+			               0,
+			               -8,
+			               &error );
 
 			OLECF_TEST_ASSERT_EQUAL_SSIZE(
 			 "seek_offset",
@@ -3744,10 +3744,10 @@ int olecf_test_file_root_and_sub_items(
 			 &error );
 
 			seek_offset = libolecf_stream_seek_offset(
-			              NULL,
-			              0,
-			              SEEK_SET,
-			              &error );
+			               NULL,
+			               0,
+			               SEEK_SET,
+			               &error );
 
 			OLECF_TEST_ASSERT_EQUAL_SSIZE(
 			 "seek_offset",
@@ -3762,10 +3762,10 @@ int olecf_test_file_root_and_sub_items(
 			 &error );
 
 			seek_offset = libolecf_stream_seek_offset(
-			              root_item,
-			              0,
-			              SEEK_SET,
-			              &error );
+			               root_item,
+			               0,
+			               SEEK_SET,
+			               &error );
 
 			OLECF_TEST_ASSERT_EQUAL_SSIZE(
 			 "seek_offset",
@@ -3849,10 +3849,10 @@ int olecf_test_file_root_and_sub_items(
 					goto on_error;
 				}
 				seek_offset = libolecf_stream_seek_offset(
-				              stream_item,
-				              0,
-				              SEEK_SET,
-				              &error );
+				               stream_item,
+				               0,
+				               SEEK_SET,
+				               &error );
 
 				OLECF_TEST_ASSERT_EQUAL_SSIZE(
 				 "seek_offset",
@@ -3864,10 +3864,10 @@ int olecf_test_file_root_and_sub_items(
 				 error );
 
 				read_count = libolecf_stream_read_buffer(
-				             stream_item,
-				             stream_buffer,
-				             small_read_size,
-				             &error );
+				              stream_item,
+				              stream_buffer,
+				              small_read_size,
+				              &error );
 
 				OLECF_TEST_ASSERT_EQUAL_SSIZE(
 				 "read_count",
@@ -3879,10 +3879,10 @@ int olecf_test_file_root_and_sub_items(
 				 error );
 
 				seek_offset = libolecf_stream_seek_offset(
-				              stream_item,
-				              0,
-				              SEEK_SET,
-				              &error );
+				               stream_item,
+				               0,
+				               SEEK_SET,
+				               &error );
 
 				OLECF_TEST_ASSERT_EQUAL_SSIZE(
 				 "seek_offset",
@@ -3894,11 +3894,11 @@ int olecf_test_file_root_and_sub_items(
 				 error );
 
 				read_count = libolecf_stream_read_buffer_at_offset(
-				             stream_item,
-				             stream_buffer,
-				             small_read_size,
-				             0,
-				             &error );
+				              stream_item,
+				              stream_buffer,
+				              small_read_size,
+				              0,
+				              &error );
 
 				OLECF_TEST_ASSERT_EQUAL_SSIZE(
 				 "read_count",
@@ -3910,10 +3910,10 @@ int olecf_test_file_root_and_sub_items(
 				 error );
 
 				seek_offset = libolecf_stream_seek_offset(
-				              stream_item,
-				              0,
-				              SEEK_SET,
-				              &error );
+				               stream_item,
+				               0,
+				               SEEK_SET,
+				               &error );
 
 				OLECF_TEST_ASSERT_EQUAL_SSIZE(
 				 "seek_offset",
@@ -3925,10 +3925,10 @@ int olecf_test_file_root_and_sub_items(
 				 error );
 
 				read_count = libolecf_stream_read_buffer(
-				             stream_item,
-				             stream_buffer,
-				             read_size,
-				             &error );
+				              stream_item,
+				              stream_buffer,
+				              read_size,
+				              &error );
 
 				OLECF_TEST_ASSERT_EQUAL_SSIZE(
 				 "read_count",
@@ -3944,11 +3944,11 @@ int olecf_test_file_root_and_sub_items(
 	/* Test error cases
 	 */
 	read_count = libolecf_stream_read_buffer_at_offset(
-	          NULL,
-	          (uint8_t *) 0x12345678UL,
-	          4,
-	          0,
-	          &error );
+	              NULL,
+	              (uint8_t *) 0x12345678UL,
+	              4,
+	              0,
+	              &error );
 
 	OLECF_TEST_ASSERT_EQUAL_SSIZE(
 	 "read_count",
@@ -3963,11 +3963,11 @@ int olecf_test_file_root_and_sub_items(
 	 &error );
 
 	read_count = libolecf_stream_read_buffer_at_offset(
-	          root_item,
-	          (uint8_t *) 0x12345678UL,
-	          4,
-	          0,
-	          &error );
+	              root_item,
+	              (uint8_t *) 0x12345678UL,
+	              4,
+	              0,
+	              &error );
 
 	OLECF_TEST_ASSERT_EQUAL_SSIZE(
 	 "read_count",
@@ -3982,10 +3982,10 @@ int olecf_test_file_root_and_sub_items(
 	 &error );
 
 	read_count = libolecf_stream_read_buffer(
-	          NULL,
-	          (uint8_t *) 0x12345678UL,
-	          4,
-	          &error );
+	              NULL,
+	              (uint8_t *) 0x12345678UL,
+	              4,
+	              &error );
 
 	OLECF_TEST_ASSERT_EQUAL_SSIZE(
 	 "read_count",
@@ -4000,10 +4000,10 @@ int olecf_test_file_root_and_sub_items(
 	 &error );
 
 	read_count = libolecf_stream_read_buffer(
-	          root_item,
-	          (uint8_t *) 0x12345678UL,
-	          4,
-	          &error );
+	              root_item,
+	              (uint8_t *) 0x12345678UL,
+	              4,
+	              &error );
 
 	OLECF_TEST_ASSERT_EQUAL_SSIZE(
 	 "read_count",
@@ -5220,6 +5220,154 @@ on_error:
 	return( 0 );
 }
 
+/* Tests opening a synthetic OLECF file with unallocated blocks and property sets
+ * Returns 1 if successful or 0 if not
+ */
+int olecf_test_file_open_synthetic(
+     void )
+{
+	libbfio_handle_t *file_io_handle = NULL;
+	libcerror_error_t *error         = NULL;
+	libolecf_file_t *file            = NULL;
+	uint8_t *file_data               = NULL;
+	off64_t block_offset             = 0;
+	size64_t block_size              = 0;
+	size_t file_size                 = 0;
+	int block_index                  = 0;
+	int number_of_blocks             = 0;
+	int result                       = 0;
+
+	file_data = olecf_test_data_generate_file(
+	             &file_size,
+	             LIBOLECF_ENDIAN_LITTLE );
+
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
+	 "file_data",
+	 file_data );
+
+	result = olecf_test_open_file_io_handle(
+	          &file_io_handle,
+	          file_data,
+	          file_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_file_initialize(
+	          &file,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_file_open_file_io_handle(
+	          file,
+	          file_io_handle,
+	          LIBOLECF_OPEN_READ,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_file_get_number_of_unallocated_blocks(
+	          file,
+	          &number_of_blocks,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	for( block_index = 0;
+	     block_index < number_of_blocks;
+	     block_index++ )
+	{
+		result = libolecf_file_get_unallocated_block(
+		          file,
+		          block_index,
+		          &block_offset,
+		          &block_size,
+		          &error );
+
+		OLECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 1 );
+	}
+	result = olecf_test_file_property_set_stream(
+	          file );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = libolecf_file_close(
+	          file,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	result = libolecf_file_free(
+	          &file,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	result = olecf_test_close_file_io_handle(
+	          &file_io_handle,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	memory_free(
+	 file_data );
+
+	return( 1 );
+
+on_error:
+	if( error != NULL )
+	{
+		libcerror_error_free(
+		 &error );
+	}
+	if( file != NULL )
+	{
+		libolecf_file_free(
+		 &file,
+		 NULL );
+	}
+	if( file_io_handle != NULL )
+	{
+		libbfio_handle_free(
+		 &file_io_handle,
+		 NULL );
+	}
+	if( file_data != NULL )
+	{
+		memory_free(
+		 file_data );
+	}
+	return( 0 );
+}
+
 /* The main program
  */
 #if defined( HAVE_WIDE_SYSTEM_CHARACTER )
@@ -5446,11 +5594,9 @@ int main(
 		 olecf_test_file_signal_abort,
 		 file );
 
-#if defined( __GNUC__ ) && !defined( LIBOLECF_DLL_IMPORT )
-
-		/* TODO: add tests for libolecf_file_open_read */
-
-#endif /* defined( __GNUC__ ) && !defined( LIBOLECF_DLL_IMPORT ) */
+		OLECF_TEST_RUN(
+		 "libolecf_file_open_synthetic",
+		 olecf_test_file_open_synthetic );
 
 		OLECF_TEST_RUN_WITH_ARGS(
 		 "libolecf_file_get_sector_size",
@@ -5546,12 +5692,12 @@ int main(
 		 1 );
 
 		OLECF_TEST_ASSERT_IS_NULL(
-	         "file_io_handle",
-	         file_io_handle );
+		 "file_io_handle",
+		 file_io_handle );
 
-	        OLECF_TEST_ASSERT_IS_NULL(
-	         "error",
-	         error );
+		OLECF_TEST_ASSERT_IS_NULL(
+		 "error",
+		 error );
 	}
 #endif /* !defined( __BORLANDC__ ) || ( __BORLANDC__ >= 0x0560 ) */
 

@@ -165,6 +165,47 @@ m4_define([RUN_TEST_OLECFTOOL_AND_COMPARE_FILES],
     AT_CLEANUP])
   ])
 
+dnl Runs a olecftool with the given options and checks only the exit status
+dnl Arguments:
+dnl   tool_name
+dnl   test_profile
+dnl   options
+dnl   expected exit status
+dnl   test_inputs
+m4_define([RUN_TEST_OLECFTOOL_ONLY_STATUS],
+  [m4_foreach_w(
+    [test_input],
+    [$5],
+    [m4_define([test_file], [_strip(get_test_input_value([test_input], 3))])
+
+    m4_define([sanitized_test_file],
+      [m4_translit([test_file], [[],[],[]"'`\], [______])])
+
+    m4_ifblank(
+      $3,
+      [m4_define(
+        [test_description],
+        [$1 with input: 'sanitized_test_file' and exit status: $4])],
+      [m4_define(
+        [test_description],
+        [$1 with options: $3 and input: 'sanitized_test_file' and exit status: $4])])
+
+    AT_SETUP(test_description)
+
+    AT_SKIP_IF(
+      [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+    TEST_FILE=`ath_fn_resolve_test_file "$abs_srcdir/input/test_file"`
+
+    AT_CHECK(
+      [ath_fn_run_olecftools_binary $1 $3 "${TEST_FILE}"],
+      [$4],
+      [ignore],
+      [ignore])
+
+    AT_CLEANUP])
+  ])
+
 dnl Runs a olecftool and compares stdout against a reference
 dnl Arguments:
 dnl   tool_name
@@ -241,7 +282,7 @@ SETUP_HELPER_FUNCTIONS
 
 RUN_TEST_BINARIES(
   [SKIP_TOOLS_TESTS],
-  [tools_info_handle tools_mount_path_string tools_output tools_signal])
+  [tools_export_handle tools_getopt tools_info_handle tools_log_handle tools_mount_file_entry tools_mount_file_system tools_mount_handle tools_mount_path_string tools_output tools_signal])
 
 RUN_TEST_OLECFTOOL_AND_COMPARE_STDOUT(
   [olecfinfo],
@@ -254,3 +295,237 @@ RUN_TEST_OLECFTOOL_AND_COMPARE_FILES(
   [olecfexport],
   [],
   test_inputs_olecfexport)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfinfo],
+  [olecfinfo],
+  [-h],
+  [0],
+  test_inputs_olecfinfo)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfinfo],
+  [olecfinfo],
+  [-V],
+  [0],
+  test_inputs_olecfinfo)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfinfo],
+  [olecfinfo],
+  [-v],
+  [0],
+  test_inputs_olecfinfo)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfinfo],
+  [olecfinfo],
+  [-a],
+  [0],
+  test_inputs_olecfinfo)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfinfo],
+  [olecfinfo],
+  [-c windows-1252],
+  [0],
+  test_inputs_olecfinfo)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfinfo],
+  [olecfinfo],
+  [-c invalid-codepage],
+  [0],
+  test_inputs_olecfinfo)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfinfo],
+  [olecfinfo],
+  [-Z],
+  [1],
+  test_inputs_olecfinfo)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfexport],
+  [olecfexport],
+  [-h],
+  [0],
+  test_inputs_olecfexport)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfexport],
+  [olecfexport],
+  [-V],
+  [0],
+  test_inputs_olecfexport)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfexport],
+  [olecfexport],
+  [-v -t olecfexport_v_tmp],
+  [0],
+  test_inputs_olecfexport)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfexport],
+  [olecfexport],
+  [-c windows-1252 -l olecfexport_test.log -t olecfexport_c_tmp],
+  [0],
+  test_inputs_olecfexport)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfexport],
+  [olecfexport],
+  [-c invalid-codepage -t olecfexport_inv_tmp],
+  [0],
+  test_inputs_olecfexport)
+
+RUN_TEST_OLECFTOOL_ONLY_STATUS(
+  [olecfexport],
+  [olecfexport],
+  [-Z],
+  [1],
+  test_inputs_olecfexport)
+
+AT_SETUP([olecfinfo without input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfinfo],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfexport without input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfexport],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfmount -h])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfmount -h],
+  [0],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfmount -V])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfmount -V],
+  [0],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfmount without input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfmount],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfmount with invalid option])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfmount -Z],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfmount with invalid codepage])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfmount -c invalid-codepage source mountpoint],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfinfo with nonexistent input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfinfo nonexistent_input.olecf],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfexport with nonexistent input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfexport nonexistent_input.olecf],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfexport with invalid log path])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfexport -l /nonexistent_dir_12345/log.txt nonexistent_input.olecf],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP
+
+AT_SETUP([olecfmount with verbose and extended options on nonexistent input])
+
+AT_SKIP_IF(
+  [test -n "${SKIP_TOOLS_TESTS}" || test -n "${SKIP_TOOLS_END_TO_END_TESTS}"])
+
+AT_CHECK(
+  [ath_fn_run_olecftools_binary olecfmount -v -c windows-1252 -X allow_other nonexistent_input.olecf mountpoint],
+  [1],
+  [ignore],
+  [ignore])
+
+AT_CLEANUP

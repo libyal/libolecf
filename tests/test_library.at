@@ -33,7 +33,7 @@ SETUP_HELPER_FUNCTIONS
 
 RUN_TEST_BINARIES(
   [SKIP_LIBRARY_TESTS],
-  [allocation_table directory_entry error file_header io_handle item notify property_section property_set property_value])
+  [allocation_table compound_object_stream debug directory_entry directory_list directory_tree error file_header io_handle item notify property_section property_set property_set_stream property_value stream])
 
 RUN_TEST_BINARIES_WITH_INPUT(
   [SKIP_LIBRARY_TESTS],

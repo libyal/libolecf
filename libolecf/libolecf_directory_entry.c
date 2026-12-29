@@ -94,7 +94,12 @@ int libolecf_directory_entry_initialize(
 		 "%s: unable to clear directory entry.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 *directory_entry );
+
+		*directory_entry = NULL;
+
+		return( -1 );
 	}
 	return( 1 );
 
@@ -238,7 +243,7 @@ int libolecf_directory_entry_read_data(
 	uint16_t name_data_size = 0;
 
 #if defined( HAVE_DEBUG_OUTPUT )
-	uint32_t value_32bit  = 0;
+	uint32_t value_32bit    = 0;
 #endif
 
 	if( directory_entry == NULL )
@@ -289,7 +294,8 @@ int libolecf_directory_entry_read_data(
 	}
 	directory_entry->type = ( (olecf_directory_entry_t *) data )->type;
 
-/* TODO use memory compare */
+	/* TODO use memory compare
+	 */
 	if( directory_entry->type == LIBOLECF_ITEM_TYPE_EMPTY )
 	{
 		return( 0 );

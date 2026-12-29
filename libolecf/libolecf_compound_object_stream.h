@@ -26,14 +26,15 @@
 #include <types.h>
 
 #include "libolecf_extern.h"
-#include "libolecf_libcerror.h"
 #include "libolecf_item.h"
+#include "libolecf_libcerror.h"
 
 #if defined( __cplusplus )
 extern "C" {
 #endif
 
-/* TODO remove as external function */
+/* TODO remove as external function
+ */
 LIBOLECF_EXTERN \
 int libolecf_compound_object_stream_read(
      libolecf_item_t *stream,

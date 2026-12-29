@@ -46,15 +46,18 @@
  * bit 3-8      not used
  */
 #define LIBOLECF_ACCESS_FLAG_READ					0x01
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBOLECF_ACCESS_FLAG_WRITE					0x02
 
 /* The file access macros
  */
 #define LIBOLECF_OPEN_READ						( LIBOLECF_ACCESS_FLAG_READ )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBOLECF_OPEN_WRITE						( LIBOLECF_ACCESS_FLAG_WRITE )
-/* Reserved: not supported yet */
+/* Reserved: not supported yet
+ */
 #define LIBOLECF_OPEN_READ_WRITE					( LIBOLECF_ACCESS_FLAG_READ | LIBOLECF_ACCESS_FLAG_WRITE )
 
 /* The item separator

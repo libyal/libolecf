@@ -280,7 +280,7 @@ olecfinfo
 * updated configure.ac
 * 2011 update
 * updated common, libcstring, liberror, libnotify, libsystem,
-  libuna, libbfio, libfdatetime, libfguid, 
+  libuna, libbfio, libfdatetime, libfguid,
 * updated list type, tree type
 * added @INTLLIBS@ to olecftools Makefile.am
 * code clean up

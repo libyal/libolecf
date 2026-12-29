@@ -461,7 +461,7 @@ int mount_file_system_get_item_by_path(
 		 error,
 		 LIBCERROR_ERROR_DOMAIN_RUNTIME,
 		 LIBCERROR_RUNTIME_ERROR_GET_FAILED,
-		 "%s: unable to retrieve item ",
+		 "%s: unable to retrieve item.",
 		 function );
 
 		goto on_error;

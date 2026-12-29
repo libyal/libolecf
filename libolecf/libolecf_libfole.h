@@ -28,8 +28,8 @@
  */
 #if defined( HAVE_LOCAL_LIBFOLE )
 
-#include <libfole_value_type.h>
 #include <libfole_types.h>
+#include <libfole_value_type.h>
 
 #else
 
@@ -42,7 +42,7 @@
 
 #include <libfole.h>
 
-#endif
+#endif /* defined( HAVE_LOCAL_LIBFOLE ) */
 
-#endif
+#endif /* !defined( _LIBOLECF_LIBFOLE_H ) */
 

@@ -99,7 +99,10 @@ int libolecf_property_section_initialize(
 		 "%s: unable to clear property section.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_property_section );
+
+		return( -1 );
 	}
 	if( libcdata_array_initialize(
 	     &( internal_property_section->properties ),
@@ -229,10 +232,10 @@ int libolecf_property_section_read_list_entry(
 		return( -1 );
 	}
 	read_count = libolecf_stream_read_buffer(
-		      property_set_stream,
-		      property_section_list_entry_data,
-		      sizeof( olecf_property_section_list_entry_t ),
-		      error );
+	              property_set_stream,
+	              property_section_list_entry_data,
+	              sizeof( olecf_property_section_list_entry_t ),
+	              error );
 
 	if( read_count != (ssize_t) sizeof( olecf_property_section_list_entry_t ) )
 	{
@@ -384,7 +387,8 @@ int libolecf_property_section_read_list_entry_data(
 
 		return( -1 );
 	}
-/* TODO make sure the class identifier is set in little endian */
+	/* TODO make sure the class identifier is set in little endian
+	 */
 
 #if defined( HAVE_DEBUG_OUTPUT )
 	if( libcnotify_verbose != 0 )
@@ -410,10 +414,10 @@ int libolecf_property_section_read_list_entry_data(
 		libcnotify_printf(
 		 "%s: class name\t\t: %s (%s)\n",
 		 function,
-                 libfwps_format_class_identifier_get_identifier(
-                  internal_property_section->class_identifier ),
-                 libfwps_format_class_identifier_get_description(
-                  internal_property_section->class_identifier ) );
+		 libfwps_format_class_identifier_get_identifier(
+		  internal_property_section->class_identifier ),
+		 libfwps_format_class_identifier_get_description(
+		  internal_property_section->class_identifier ) );
 
 		libcnotify_printf(
 		 "%s: section header offset\t: %" PRIu32 "\n",
@@ -497,10 +501,10 @@ int libolecf_property_section_read(
 		goto on_error;
 	}
 	read_count = libolecf_stream_read_buffer(
-		      property_set_stream,
-		      (uint8_t *) &property_section_header,
-		      sizeof( olecf_property_section_header_t ),
-		      error );
+	              property_set_stream,
+	              (uint8_t *) &property_section_header,
+	              sizeof( olecf_property_section_header_t ),
+	              error );
 
 	if( read_count != (ssize_t) sizeof( olecf_property_section_header_t ) )
 	{
@@ -619,7 +623,8 @@ int libolecf_property_section_read(
 
 			goto on_error;
 		}
-/* TODO check upper bound with stream size, section_data_size is not the right upper bound ? */
+		/* TODO check upper bound with stream size, section_data_size is not the right upper bound ?
+		 */
 		if( property_value_data_offset <= sizeof( olecf_property_section_header_t ) )
 		{
 			libcerror_error_set(

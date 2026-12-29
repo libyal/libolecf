@@ -578,14 +578,22 @@ int olecf_test_directory_entry_read_data(
 {
 	uint8_t data[ 128 ];
 
-	libcerror_error_t *error                            = NULL;
-	libolecf_directory_entry_t *directory_entry         = NULL;
-	libolecf_directory_entry_t *second_directory_entry  = NULL;
-	int result                                          = 0;
+	libcerror_error_t *error                           = NULL;
+	libolecf_directory_entry_t *directory_entry        = NULL;
+	libolecf_directory_entry_t *second_directory_entry = NULL;
+	void *memset_result                                = NULL;
+	int result                                         = 0;
 
 	/* Test regular cases with a little endian directory entry
 	 */
-	memory_set( data, 0, sizeof( data ) );
+	memset_result = memory_set(
+	                 data,
+	                 0,
+	                 sizeof( data ) );
+
+	OLECF_TEST_ASSERT_IS_NOT_NULL(
+	 "memset_result",
+	 memset_result );
 
 	/* The name \"Test\" in UTF-16LE
 	 */
@@ -1035,7 +1043,11 @@ int main(
 
 	return( EXIT_SUCCESS );
 
+#if defined( __GNUC__ ) && !defined( LIBOLECF_DLL_IMPORT )
+
 on_error:
 	return( EXIT_FAILURE );
+
+#endif /* defined( __GNUC__ ) && !defined( LIBOLECF_DLL_IMPORT ) */
 }
 

@@ -36,7 +36,7 @@ struct olecf_directory_entry
 	/* The directory name
 	 * Consists of 64 bytes
 	 */
- 	uint8_t name[ 64 ];
+	uint8_t name[ 64 ];
 
 	/* The size of the directory name data
 	 * Consists of 2 bytes

@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #endif
 
+#include "olecf_test_function_hooks.h"
 #include "olecf_test_libcerror.h"
 #include "olecf_test_libolecf.h"
 #include "olecf_test_macros.h"
@@ -70,9 +71,60 @@ int olecf_test_notify_set_stream(
 	 "error",
 	 error );
 
+#if defined( OLECF_TEST_FUNCTION_HOOKS )
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_set failure */
+	result = libolecf_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	OLECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	olecf_test_fclose_attempts_before_fail = 0;
+
+	result = libolecf_notify_set_stream(
+	          NULL,
+	          &error );
+
+	if( olecf_test_fclose_attempts_before_fail != -1 )
+	{
+		olecf_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		OLECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		OLECF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Close the stream left open by the failed close attempt
+	 */
+	result = libolecf_notify_stream_close(
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	OLECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( OLECF_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
@@ -175,9 +227,59 @@ int olecf_test_notify_stream_close(
 	 "error",
 	 error );
 
+#if defined( OLECF_TEST_FUNCTION_HOOKS )
 	/* Test error cases
 	 */
-/* TODO test libcnotify_stream_close failure */
+	result = libolecf_notify_stream_open(
+	          "notify_stream.log",
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	OLECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+
+	olecf_test_fclose_attempts_before_fail = 0;
+
+	result = libolecf_notify_stream_close(
+	          &error );
+
+	if( olecf_test_fclose_attempts_before_fail != -1 )
+	{
+		olecf_test_fclose_attempts_before_fail = -1;
+	}
+	else
+	{
+		OLECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		OLECF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+	/* Close the stream left open by the failed close attempt
+	 */
+	result = libolecf_notify_stream_close(
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 0 );
+
+	OLECF_TEST_ASSERT_IS_NULL(
+	 "error",
+	 error );
+#endif /* defined( OLECF_TEST_FUNCTION_HOOKS ) */
 
 	return( 1 );
 
@@ -207,23 +309,22 @@ int main(
 
 	OLECF_TEST_RUN(
 	 "libolecf_notify_set_verbose",
-	 olecf_test_notify_set_verbose )
+	 olecf_test_notify_set_verbose );
 
 	OLECF_TEST_RUN(
 	 "libolecf_notify_set_stream",
-	 olecf_test_notify_set_stream )
+	 olecf_test_notify_set_stream );
 
 	OLECF_TEST_RUN(
 	 "libolecf_notify_stream_open",
-	 olecf_test_notify_stream_open )
+	 olecf_test_notify_stream_open );
 
 	OLECF_TEST_RUN(
 	 "libolecf_notify_stream_close",
-	 olecf_test_notify_stream_close )
+	 olecf_test_notify_stream_close );
 
 	return( EXIT_SUCCESS );
 
 on_error:
 	return( EXIT_FAILURE );
 }
-

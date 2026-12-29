@@ -50,8 +50,8 @@ struct olecf_file_header
 	 */
 	uint8_t minor_format_version[ 2 ];
 
-	/* The major verion of the OLECF format used
-	 * also used refered to as DLL version
+	/* The major version of the OLECF format used
+	 * also used referred to as DLL version
 	 * Consists of 2 bytes
 	 */
 	uint8_t major_format_version[ 2 ];
@@ -64,14 +64,14 @@ struct olecf_file_header
 	uint8_t byte_order[ 2 ];
 
 	/* The sector (block) size within the file
-	 * also refered to as sector shift
+	 * also referred to as sector shift
 	 * Consists of 2 bytes
 	 * default is 9 indicating 2^9 = 512
 	 */
 	uint8_t sector_size[ 2 ];
 
 	/* The short (mini) sector (block) size within the file
-	 * also refered to as mini sector shift
+	 * also referred to as mini sector shift
 	 * Consists of 2 bytes
 	 * default is 6 indicating 2^6 = 64
 	 */

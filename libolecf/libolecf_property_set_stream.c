@@ -25,9 +25,9 @@
 #include <types.h>
 
 #include "libolecf_definitions.h"
+#include "libolecf_item.h"
 #include "libolecf_libcerror.h"
 #include "libolecf_libcnotify.h"
-#include "libolecf_item.h"
 #include "libolecf_property_set.h"
 #include "libolecf_property_set_stream.h"
 

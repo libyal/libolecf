@@ -261,8 +261,8 @@ PyObject *pyolecf_stream_read_buffer(
 			PyErr_Clear();
 
 			result = PyObject_IsInstance(
-				  integer_object,
-				  (PyObject *) &PyInt_Type );
+			          integer_object,
+			          (PyObject *) &PyInt_Type );
 
 			if( result == -1 )
 			{
@@ -301,9 +301,9 @@ PyObject *pyolecf_stream_read_buffer(
 		Py_BEGIN_ALLOW_THREADS
 
 		result = libolecf_item_get_size(
-			  pyolecf_item->item,
-			  (uint32_t *) &read_size,
-			  &error );
+		          pyolecf_item->item,
+		          (uint32_t *) &read_size,
+		          &error );
 
 		Py_END_ALLOW_THREADS
 
@@ -470,7 +470,7 @@ PyObject *pyolecf_stream_read_buffer_at_offset(
 	if( result == -1 )
 	{
 		pyolecf_error_fetch_and_raise(
-	         PyExc_RuntimeError,
+		 PyExc_RuntimeError,
 		 "%s: unable to determine if integer object is of type long.",
 		 function );
 
@@ -488,7 +488,7 @@ PyObject *pyolecf_stream_read_buffer_at_offset(
 		if( result == -1 )
 		{
 			pyolecf_error_fetch_and_raise(
-		         PyExc_RuntimeError,
+			 PyExc_RuntimeError,
 			 "%s: unable to determine if integer object is of type int.",
 			 function );
 
@@ -654,7 +654,7 @@ PyObject *pyolecf_stream_seek_offset(
 
 	Py_END_ALLOW_THREADS
 
- 	if( offset == -1 )
+	if( offset == -1 )
 	{
 		pyolecf_error_raise(
 		 error,

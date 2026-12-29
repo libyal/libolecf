@@ -31,6 +31,7 @@
 #include "olecf_test_libcpath.h"
 #include "olecf_test_libolecf.h"
 #include "olecf_test_macros.h"
+#include "olecf_test_memory.h"
 #include "olecf_test_unused.h"
 
 #include "../olecftools/mount_path_string.h"
@@ -204,10 +205,12 @@ int olecf_test_tools_mount_path_string_copy_from_item_path(
 	system_character_t expected_path4[ 8 ]  = { 't', 'e', ESCAPE_CHARACTER, 'x', '2', 'f', 't', 0 };
 #endif
 	system_character_t expected_path5[ 6 ]  = { 't', 'e', ESCAPE_CHARACTER, ESCAPE_CHARACTER, 't', 0 };
-#endif
+#endif /* defined( HAVE_WIDE_SYSTEM_CHARACTER ) */
 
 	system_character_t item_path1[ 5 ]      = { 't', 'e', 's', 't', 0 };
 	system_character_t item_path2[ 5 ]      = { 't', 'e', 0x03, 't', 0 };
+	system_character_t item_path_nul[ 5 ]   = { 't', 0, 's', 't', 0 };
+	system_character_t item_path_hi[ 5 ]    = { 't', 'e', 0x7f, 't', 0 };
 	system_character_t expected_path1[ 5 ]  = { 't', 'e', 's', 't', 0 };
 	libcerror_error_t *error                = NULL;
 	system_character_t *path                = NULL;
@@ -527,6 +530,89 @@ int olecf_test_tools_mount_path_string_copy_from_item_path(
 	libcerror_error_free(
 	 &error );
 
+	result = mount_path_string_copy_from_item_path(
+	          &path,
+	          &path_size,
+	          item_path_nul,
+	          4,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	memory_free(
+	 path );
+
+	path = NULL;
+
+	result = mount_path_string_copy_from_item_path(
+	          &path,
+	          &path_size,
+	          item_path_hi,
+	          4,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	memory_free(
+	 path );
+
+	path = NULL;
+
+	result = mount_path_string_copy_from_item_path(
+	          &path,
+	          &path_size,
+	          item_path1,
+	          (size_t) ( ( SSIZE_MAX - 1 ) / ( sizeof( system_character_t ) * 10 ) ) + 1,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_OLECF_TEST_MEMORY )
+	olecf_test_malloc_attempts_before_fail = 0;
+
+	result = mount_path_string_copy_from_item_path(
+	          &path,
+	          &path_size,
+	          item_path1,
+	          4,
+	          &error );
+
+	if( olecf_test_malloc_attempts_before_fail != -1 )
+	{
+		olecf_test_malloc_attempts_before_fail = -1;
+
+		if( path != NULL )
+		{
+			memory_free(
+			 path );
+
+			path = NULL;
+		}
+	}
+	else
+	{
+		OLECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_OLECF_TEST_MEMORY ) */
+
 	return( 1 );
 
 on_error:
@@ -568,6 +654,16 @@ int olecf_test_tools_mount_path_string_copy_to_item_path(
 	system_character_t expected_item_path5[ 6 ] = { LIBOLECF_SEPARATOR, 't', 'e', LIBOLECF_SEPARATOR, 't', 0 };
 	system_character_t path1[ 6 ]               = { LIBCPATH_SEPARATOR, 't', 'e', 's', 't', 0 };
 	system_character_t path5[ 6 ]               = { LIBCPATH_SEPARATOR, 't', 'e', LIBCPATH_SEPARATOR, 't', 0 };
+	system_character_t path_rel[ 5 ]            = { 't', 'e', 's', 't', 0 };
+	system_character_t path_esc_end[ 3 ]        = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 0 };
+	system_character_t path_x_short[ 4 ]        = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'x', 0 };
+	system_character_t path_x_bad[ 6 ]          = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'x', 'Z', 'Z', 0 };
+	system_character_t path_x_oob[ 6 ]          = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'x', '4', '1', 0 };
+	system_character_t path_x_7f[ 6 ]           = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'x', '7', 'f', 0 };
+	system_character_t path_u_short[ 6 ]        = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'U', '0', '0', 0 };
+	system_character_t path_u_bad[ 12 ]         = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'U', '0', '0', '0', '0', 'Z', 'Z', 'Z', 'Z', 0 };
+	system_character_t path_u_oob[ 12 ]         = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'U', '0', '0', '0', '0', '0', '0', '4', '1', 0 };
+	system_character_t path_esc_bad[ 4 ]        = { LIBCPATH_SEPARATOR, ESCAPE_CHARACTER, 'z', 0 };
 	libcerror_error_t *error                    = NULL;
 	system_character_t *item_path               = NULL;
 	size_t item_path_size                       = 0;
@@ -877,6 +973,196 @@ int olecf_test_tools_mount_path_string_copy_to_item_path(
 
 	libcerror_error_free(
 	 &error );
+
+	/* Valid high control char \x7f
+	 */
+	result = mount_path_string_copy_to_item_path(
+	          path_x_7f,
+	          5,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 1 );
+
+	memory_free(
+	 item_path );
+
+	item_path = NULL;
+
+	/* Relative path, truncated escapes, invalid hex, out-of-bounds escapes
+	 */
+	result = mount_path_string_copy_to_item_path(
+	          path_rel,
+	          4,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_item_path(
+	          path_esc_end,
+	          2,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_item_path(
+	          path_x_short,
+	          3,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_item_path(
+	          path_x_bad,
+	          5,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_item_path(
+	          path_x_oob,
+	          5,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_item_path(
+	          path_u_short,
+	          5,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_item_path(
+	          path_u_bad,
+	          11,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_item_path(
+	          path_u_oob,
+	          11,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+	result = mount_path_string_copy_to_item_path(
+	          path_esc_bad,
+	          3,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	OLECF_TEST_ASSERT_EQUAL_INT(
+	 "result",
+	 result,
+	 -1 );
+
+	libcerror_error_free(
+	 &error );
+
+#if defined( HAVE_OLECF_TEST_MEMORY )
+	olecf_test_malloc_attempts_before_fail = 0;
+
+	result = mount_path_string_copy_to_item_path(
+	          path1,
+	          5,
+	          &item_path,
+	          &item_path_size,
+	          &error );
+
+	if( olecf_test_malloc_attempts_before_fail != -1 )
+	{
+		olecf_test_malloc_attempts_before_fail = -1;
+
+		if( item_path != NULL )
+		{
+			memory_free(
+			 item_path );
+
+			item_path = NULL;
+		}
+	}
+	else
+	{
+		OLECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( HAVE_OLECF_TEST_MEMORY ) */
 
 	return( 1 );
 

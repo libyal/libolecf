@@ -55,7 +55,7 @@ struct libolecf_internal_property_set
 	 */
 	uint16_t number_of_sections;
 
-	/* The class indentifier
+	/* The class identifier
 	 */
 	uint8_t class_identifier[ 16 ];
 
@@ -85,8 +85,9 @@ int libolecf_property_set_read(
      libolecf_item_t *property_set_stream,
      libcerror_error_t **error );
 
-/* TODO get format */
-/* TODO get system version */
+/* TODO get format
+ * TODO get system version
+ */
 
 LIBOLECF_EXTERN \
 int libolecf_property_set_get_class_identifier(

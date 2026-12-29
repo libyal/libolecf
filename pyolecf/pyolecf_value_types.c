@@ -758,8 +758,8 @@ PyObject *pyolecf_value_types_new(
 	static char *function                      = "pyolecf_value_types_new";
 
 	pyolecf_value_types = PyObject_New(
-	                        struct pyolecf_value_types,
-	                        &pyolecf_value_types_type_object );
+	                       struct pyolecf_value_types,
+	                       &pyolecf_value_types_type_object );
 
 	if( pyolecf_value_types == NULL )
 	{

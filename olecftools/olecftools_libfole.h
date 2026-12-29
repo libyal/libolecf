@@ -29,9 +29,9 @@
 #if defined( HAVE_LOCAL_LIBFOLE )
 
 #include <libfole_definitions.h>
-#include <libfole_value_type.h>
 #include <libfole_support.h>
 #include <libfole_types.h>
+#include <libfole_value_type.h>
 
 #else
 

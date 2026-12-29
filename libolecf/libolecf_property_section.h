@@ -39,7 +39,7 @@ typedef struct libolecf_internal_property_section libolecf_internal_property_sec
 
 struct libolecf_internal_property_section
 {
-	/* The class indentifier
+	/* The class identifier
 	 */
 	uint8_t class_identifier[ 16 ];
 

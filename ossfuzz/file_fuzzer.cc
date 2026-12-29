@@ -91,6 +91,7 @@ int LLVMFuzzerTestOneInput(
 		goto on_error_libbfio;
 	}
 #endif /* defined( LIBOLECF_HAVE_BFIO ) */
+
 	if( libolecf_file_initialize(
 	     &file,
 	     NULL ) != 1 )

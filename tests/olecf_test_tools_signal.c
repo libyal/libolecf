@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #endif
 
+#include "olecf_test_function_hooks.h"
 #include "olecf_test_libcerror.h"
 #include "olecf_test_macros.h"
 #include "olecf_test_unused.h"
@@ -73,12 +74,6 @@ on_error:
 	return( 0 );
 }
 
-#if defined( _MSC_VER )
-
-	/* TODO add tests for olecftools_signal_initialize_memory_debug */
-
-#endif /* defined( _MSC_VER ) */
-
 #endif /* defined( WINAPI ) */
 
 /* Tests the olecftools_signal_attach function
@@ -123,6 +118,33 @@ int olecf_test_tools_signal_attach(
 	libcerror_error_free(
 	 &error );
 
+#if defined( OLECF_TEST_FUNCTION_HOOKS )
+	olecf_test_signal_attempts_before_fail = 0;
+
+	result = olecftools_signal_attach(
+	          olecf_test_tools_signal_handler_function,
+	          &error );
+
+	if( olecf_test_signal_attempts_before_fail != -1 )
+	{
+		olecf_test_signal_attempts_before_fail = -1;
+	}
+	else
+	{
+		OLECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		OLECF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( OLECF_TEST_FUNCTION_HOOKS ) */
+
 	return( 1 );
 
 on_error:
@@ -157,6 +179,32 @@ int olecf_test_tools_signal_detach(
 	 "error",
 	 error );
 
+#if defined( OLECF_TEST_FUNCTION_HOOKS )
+	olecf_test_signal_attempts_before_fail = 0;
+
+	result = olecftools_signal_detach(
+	          &error );
+
+	if( olecf_test_signal_attempts_before_fail != -1 )
+	{
+		olecf_test_signal_attempts_before_fail = -1;
+	}
+	else
+	{
+		OLECF_TEST_ASSERT_EQUAL_INT(
+		 "result",
+		 result,
+		 -1 );
+
+		OLECF_TEST_ASSERT_IS_NOT_NULL(
+		 "error",
+		 error );
+
+		libcerror_error_free(
+		 &error );
+	}
+#endif /* defined( OLECF_TEST_FUNCTION_HOOKS ) */
+
 	return( 1 );
 
 on_error:
@@ -187,27 +235,20 @@ int main(
 
 	OLECF_TEST_RUN(
 	 "olecftools_signal_handler",
-	 olecf_test_tools_signal_handler )
-
-#if defined( _MSC_VER )
-
-	/* TODO add tests for olecftools_signal_initialize_memory_debug */
-
-#endif /* defined( _MSC_VER ) */
+	 olecf_test_tools_signal_handler );
 
 #endif /* defined( WINAPI ) */
 
 	OLECF_TEST_RUN(
 	 "olecftools_signal_attach",
-	 olecf_test_tools_signal_attach )
+	 olecf_test_tools_signal_attach );
 
 	OLECF_TEST_RUN(
 	 "olecftools_signal_detach",
-	 olecf_test_tools_signal_detach )
+	 olecf_test_tools_signal_detach );
 
 	return( EXIT_SUCCESS );
 
 on_error:
 	return( EXIT_FAILURE );
 }
-

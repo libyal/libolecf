@@ -95,7 +95,10 @@ int libolecf_property_value_initialize(
 		 "%s: unable to clear property value.",
 		 function );
 
-		goto on_error;
+		memory_free(
+		 internal_property_value );
+
+		return( -1 );
 	}
 	*property_value = (libolecf_property_value_t *) internal_property_value;
 
@@ -202,7 +205,7 @@ int libolecf_property_value_read_data(
 	uint8_t *data                  = NULL;
 	static char *function          = "libolecf_property_value_read_data";
 	ssize_t read_count             = 0;
-	uint32_t aligment_padding_size = 0;
+	uint32_t alignment_padding_size = 0;
 	uint32_t number_of_values      = 0;
 	uint32_t read_size             = 0;
 	uint32_t string_size           = 0;
@@ -290,10 +293,10 @@ int libolecf_property_value_read_data(
 		goto on_error;
 	}
 	read_count = libolecf_stream_read_buffer(
-		      property_set_stream,
-		      property_value_buffer,
-		      4,
-		      error );
+	              property_set_stream,
+	              property_value_buffer,
+	              4,
+	              error );
 
 	if( read_count != (ssize_t) 4 )
 	{
@@ -432,7 +435,8 @@ int libolecf_property_value_read_data(
 			is_variable_size = 1;
 			break;
 
-/* TODO handle multi values */
+		/* TODO handle multi values
+		 */
 		case LIBOLECF_VALUE_TYPE_MULTI_VALUE_STRING_ASCII:
 		case LIBOLECF_VALUE_TYPE_MULTI_VALUE_STRING_UNICODE:
 			value_type     = LIBFVALUE_VALUE_TYPE_BINARY_DATA;
@@ -475,7 +479,8 @@ int libolecf_property_value_read_data(
 			value_type = LIBFVALUE_VALUE_TYPE_UNDEFINED;
 			break;
 	}
-/* TODO handle multi values */
+	/* TODO handle multi values
+	 */
 	if( is_multi_value != 0 )
 	{
 		if( property_data_offset >= (uint32_t) ( UINT32_MAX - 4 ) )
@@ -490,10 +495,10 @@ int libolecf_property_value_read_data(
 			goto on_error;
 		}
 		read_count = libolecf_stream_read_buffer(
-			      property_set_stream,
-			      property_value_buffer,
-			      4,
-			      error );
+		              property_set_stream,
+		              property_value_buffer,
+		              4,
+		              error );
 
 		if( read_count != (ssize_t) 4 )
 		{
@@ -545,7 +550,8 @@ int libolecf_property_value_read_data(
 		     value_index < number_of_values;
 		     value_index++ )
 		{
-/* TODO handle different types of multi values differently */
+			/* TODO handle different types of multi values differently
+			 */
 			if( property_data_offset >= (uint32_t) ( UINT32_MAX - 4 ) )
 			{
 				libcerror_error_set(
@@ -558,10 +564,10 @@ int libolecf_property_value_read_data(
 				goto on_error;
 			}
 			read_count = libolecf_stream_read_buffer(
-				      property_set_stream,
-				      property_value_buffer,
-				      4,
-				      error );
+			              property_set_stream,
+			              property_value_buffer,
+			              4,
+			              error );
 
 			if( read_count != (ssize_t) 4 )
 			{
@@ -627,19 +633,19 @@ int libolecf_property_value_read_data(
 			 || ( internal_property_value->value_type == LIBOLECF_VALUE_TYPE_MULTI_VALUE_STRING_UNICODE ) )
 			{
 				value_data_end_offset = property_data_offset + value_data_size;
-				aligment_padding_size = value_data_end_offset % 16;
+				alignment_padding_size = value_data_end_offset % 16;
 
-				if( aligment_padding_size != 0 )
+				if( alignment_padding_size != 0 )
 				{
-					aligment_padding_size = 16 - aligment_padding_size;
+					alignment_padding_size = 16 - alignment_padding_size;
 				}
 			}
 			else
 */
 			{
-				aligment_padding_size = 0;
+				alignment_padding_size = 0;
 			}
-			read_size = value_data_size + aligment_padding_size;
+			read_size = value_data_size + alignment_padding_size;
 
 			if( ( read_size == 0 )
 			 || ( read_size > (uint32_t) MEMORY_MAXIMUM_ALLOCATION_SIZE ) )
@@ -668,10 +674,10 @@ int libolecf_property_value_read_data(
 				goto on_error;
 			}
 			read_count = libolecf_stream_read_buffer(
-				      property_set_stream,
-				      data,
-				      (size_t) read_size,
-				      error );
+			              property_set_stream,
+			              data,
+			              (size_t) read_size,
+			              error );
 
 			if( read_count != (ssize_t) read_size )
 			{
@@ -696,7 +702,7 @@ int libolecf_property_value_read_data(
 				 (size_t) value_data_size,
 				 LIBCNOTIFY_PRINT_DATA_FLAG_GROUP_DATA );
 
-				if( aligment_padding_size > 0 )
+				if( alignment_padding_size > 0 )
 				{
 					libcnotify_printf(
 					 "%s: value: %" PRIu32 " alignment padding:\n",
@@ -704,12 +710,14 @@ int libolecf_property_value_read_data(
 					 value_index );
 					libcnotify_print_data(
 					 &( data[ value_data_size ] ),
-					 (size_t) aligment_padding_size,
+					 (size_t) alignment_padding_size,
 					 0 );
 				}
 			}
-#endif
-/* TODO set up multi value */
+#endif /* defined( HAVE_DEBUG_OUTPUT ) */
+
+			/* TODO set up multi value
+			 */
 			memory_free(
 			 data );
 
@@ -721,10 +729,10 @@ int libolecf_property_value_read_data(
 		if( is_variable_size != 0 )
 		{
 			read_count = libolecf_stream_read_buffer(
-				      property_set_stream,
-				      property_value_buffer,
-				      4,
-				      error );
+			              property_set_stream,
+			              property_value_buffer,
+			              4,
+			              error );
 
 			if( read_count != (ssize_t) 4 )
 			{
@@ -804,10 +812,10 @@ int libolecf_property_value_read_data(
 				goto on_error;
 			}
 			read_count = libolecf_stream_read_buffer(
-				      property_set_stream,
-				      data,
-				      (size_t) value_data_size,
-				      error );
+			              property_set_stream,
+			              data,
+			              (size_t) value_data_size,
+			              error );
 
 			if( read_count != (ssize_t) value_data_size )
 			{
@@ -970,10 +978,10 @@ int libolecf_property_value_read_list_entry(
 		return( -1 );
 	}
 	read_count = libolecf_stream_read_buffer(
-		      property_set_stream,
-		      (uint8_t *) &property_list_entry,
-		      sizeof( olecf_property_set_property_list_entry_t ),
-		      error );
+	              property_set_stream,
+	              (uint8_t *) &property_list_entry,
+	              sizeof( olecf_property_set_property_list_entry_t ),
+	              error );
 
 	if( read_count != (ssize_t) sizeof( olecf_property_set_property_list_entry_t ) )
 	{

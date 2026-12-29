@@ -138,7 +138,7 @@ void olecftools_output_version_fprint(
 	fprintf(
 	 stream,
 	 "%s %s\n\n",
-         program,
+	 program,
 	 LIBOLECF_VERSION_STRING );
 }
 
@@ -159,7 +159,7 @@ void olecftools_output_detailed_version_fprint(
 	fprintf(
 	 stream,
 	 "%s %s (libolecf %s",
-         program,
+	 program,
 	 LIBOLECF_VERSION_STRING,
 	 LIBOLECF_VERSION_STRING );
 

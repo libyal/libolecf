@@ -374,11 +374,11 @@ int libolecf_io_handle_read_msat(
 		}
 #endif
 		read_count = libbfio_handle_read_buffer_at_offset(
-			      file_io_handle,
-			      msat_sector,
-			      io_handle->sector_size,
-			      msat_sector_offset,
-			      error );
+		              file_io_handle,
+		              msat_sector,
+		              io_handle->sector_size,
+		              msat_sector_offset,
+		              error );
 
 		if( read_count != (ssize_t) io_handle->sector_size )
 		{
@@ -635,11 +635,11 @@ int libolecf_io_handle_read_sat(
 		}
 #endif
 		read_count = libbfio_handle_read_buffer_at_offset(
-			      file_io_handle,
-			      sat_sector,
-			      io_handle->sector_size,
-			      sat_sector_offset,
-			      error );
+		              file_io_handle,
+		              sat_sector,
+		              io_handle->sector_size,
+		              sat_sector_offset,
+		              error );
 
 		if( read_count != (ssize_t) io_handle->sector_size )
 		{
@@ -880,11 +880,11 @@ int libolecf_io_handle_read_ssat(
 		}
 #endif
 		read_count = libbfio_handle_read_buffer_at_offset(
-			      file_io_handle,
-			      ssat_sector,
-			      io_handle->sector_size,
-			      ssat_sector_offset,
-			      error );
+		              file_io_handle,
+		              ssat_sector,
+		              io_handle->sector_size,
+		              ssat_sector_offset,
+		              error );
 
 		if( read_count != (ssize_t) io_handle->sector_size )
 		{
@@ -1182,11 +1182,11 @@ int libolecf_io_handle_read_directory_entries(
 		}
 #endif
 		read_count = libbfio_handle_read_buffer_at_offset(
-			      file_io_handle,
-			      directory_sector,
-			      io_handle->sector_size,
-			      directory_sector_offset,
-			      error );
+		              file_io_handle,
+		              directory_sector,
+		              io_handle->sector_size,
+		              directory_sector_offset,
+		              error );
 
 		if( read_count != (ssize_t) io_handle->sector_size )
 		{
@@ -1400,7 +1400,7 @@ on_error:
 	}
 	libcdata_list_empty(
 	 directory_entry_list,
-         (int (*)(intptr_t **, libcerror_error_t **)) &libolecf_directory_entry_free,
+	 (int (*)(intptr_t **, libcerror_error_t **)) &libolecf_directory_entry_free,
 	 NULL );
 
 	return( -1 );
@@ -1513,7 +1513,8 @@ ssize_t libolecf_io_handle_read_stream(
 
 		return( -1 );
 	}
-/* TODO offset upper boundary check ? */
+	/* TODO offset upper boundary check ?
+	 */
 	if( buffer == NULL )
 	{
 		libcerror_error_set(
@@ -1849,11 +1850,11 @@ ssize_t libolecf_io_handle_read_stream(
 		/* Read sector data into the buffer
 		 */
 		read_count = libbfio_handle_read_buffer_at_offset(
-			      file_io_handle,
-			      &( buffer[ buffer_offset ] ),
-			      read_size,
-			      read_offset,
-			      error );
+		              file_io_handle,
+		              &( buffer[ buffer_offset ] ),
+		              read_size,
+		              read_offset,
+		              error );
 
 		if( read_count != (ssize_t) read_size )
 		{

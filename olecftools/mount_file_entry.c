@@ -285,7 +285,8 @@ int mount_file_entry_get_parent_file_entry(
 
 		return( -1 );
 	}
-/* TODO implement libolecf_item_get_parent function */
+	/* TODO implement libolecf_item_get_parent function
+	 */
 	return( 1 );
 }
 
@@ -771,7 +772,8 @@ int mount_file_entry_get_sub_file_entry_by_index(
 
 		return( -1 );
 	}
-/* TODO refactor to libolecf_item_get_sub_item_by_index */
+	/* TODO refactor to libolecf_item_get_sub_item_by_index
+	 */
 	if( libolecf_item_get_sub_item(
 	     file_entry->olecf_item,
 	     sub_file_entry_index,

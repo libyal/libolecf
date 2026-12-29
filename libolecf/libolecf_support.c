@@ -26,10 +26,10 @@
 #include <wide_string.h>
 
 #include "libolecf_definitions.h"
+#include "libolecf_io_handle.h"
 #include "libolecf_libbfio.h"
 #include "libolecf_libcerror.h"
 #include "libolecf_libclocale.h"
-#include "libolecf_io_handle.h"
 #include "libolecf_support.h"
 
 #if !defined( HAVE_LOCAL_LIBOLECF )
